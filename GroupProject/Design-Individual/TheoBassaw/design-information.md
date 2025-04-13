@@ -1,0 +1,8 @@
+# Design Implementation
+This is a class design implementation and doesn't include any information on how it maps to a database, how the data is persisted to the database, or how the user interface presents the information. The system is the program itself, it isn't represented as a class. 
+
+## User
+The User class is the parent class that emcompasses the users that will interact with the system. They can search for products either by name or a list of filters. This will return a list of products. The two main types of users are Employees and Customers that are extended from the User class. Customers have a cart and currency they can use to checkout products after added to said cart. Employees on the other hand, can only add, edit or delete products from the inventory system.
+
+## Product
+The Product class is the parent class that emcompasses all items that the Employees add to the inventory system. At the moment, there is only a Game Class that extends Product since down the line there could be the possibility for other types of Products to be sold. From the Game class, there are different categories of games - Board, Video, and Card. Each have their respective attributes that only concern those types of games. The class diagram does not show methods for anything under the Product superclass since it's just the default getter and setter methods that would be expected from any class to retrieve and mutate values.
