@@ -4,6 +4,7 @@
 Pros
 + (Theo) Followed eveyrthing to spec
 + (Noman) All the classes have correct attributes and Design has get operations
+
 Cons
 - (Theo) Doesn't show how the users and employees may interact with the system.
 - (Noman) missing key operations such as add product, edit product, and delete product, search functionality. Design had dice class, which was not mentioned in the project requirement
@@ -14,6 +15,7 @@ Cons
 Pros
 +  (Theo) I liked the consideration that Users has a username and password, otherwise how else can they get permissions to the system. We could also consider a Guest User that only needs to supply an email.
 +  (Nicholas) being able to add multiple of the same game
+
 Cons
 - (Theo) Not to sure about a storeInventoryManagement class but I'm not against it. I'm more worried with the methods the class contains because it means that any user can delete a Game but maybe we just need select users to perform those actions.
 - (Nicholas) need to assign category to inventory management
@@ -24,6 +26,7 @@ Cons
 Pros
 + (Noman) i like the product class because it can represent something in the store tat may not be a game, but perhaps an accesscory
 + (Nicholas) Good idea having a product id. Correct use of aggregation among relationships among the classes
+
 Cons
 - (Noman) no operation for grouping items by category
 - (Nicholas) expand on stock variable. Prevent user from ordering an item that is out of stock
@@ -35,6 +38,7 @@ Pros
 + (Noman) Has all the correct attributes for the most part.
 + (Theo) Implemented everything else to spec
 + (Nicholas) I like how you demonstrate the distinct role of what a user and employee can do
+
 Cons
 - (Noman) Database Class is unnesscary, as well as Read-Only and Read-Write. No parameters for operations
 - (Theo) Doesn't show how the users and employees may interact with the system.
