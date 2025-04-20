@@ -27,7 +27,7 @@ Both server and database component will be deployed on the same hardware to avoi
 ## 3 Low-Level Design
 
 ### 3.1 Class Diagram
-![class-diagram](https://github.com/user-attachments/assets/c322db5c-805d-4fb3-9ec0-91a0cc228b88)
+![class-diagram](../Design-Team/design-team.png)
 
 ### 3.2 Other Diagrams
 ![state-machine](../Design-Team/state-machine.png)
