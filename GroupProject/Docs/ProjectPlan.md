@@ -6,8 +6,6 @@
 The product we are focused on creating is a Game Invenotry Mangagement System that allows any game store in particular to view the games they have in store and is able to manage their products/ games efficiently.
 
 ## 2 Process Description
-
-*Process description as a set of activities; for each activity, provide the following:*
 - Activity Name: System Design
 - Acitvity Description: Build High-Level design of the Game Inventory Management system, which includes the Class Diagram and System Architecture.
 - Enterance Criteria: Requirements Document
@@ -24,16 +22,11 @@ The product we are focused on creating is a Game Invenotry Mangagement System th
 - Exit Criteria: High-Level fully functional Figma prototype of the application 
 
 ## 3 Team
-
-*Describe the team and their roles (there may be more roles than there are team members)*
 - Theo (Project Manager)
-    -   Actively assigns and manages the team members deliverables
-- Nicholas (?)
-    -
+    -   Actively assigns and manages the team members deliverables and working on testing, documentation, and other cases that         may need to fullfilled for the application.
+- Nicholas (Backend Developer)
+    -   Works on server component and database for the applications.
 - Noman (UI/UX Developer)
-    -  Develops the front end for the Game Inventory Management System
+    -  Develops the front end for the application.
 - Thomas (?)
     - 
-- *Team members' names*
-- *Roles, with a short description of each role*
-- *Table showing which team member(s) has which role(s)*
