@@ -6,17 +6,19 @@
 The product we are focused on creating is a Game Invenotry Mangagement System that allows any game store in particular to view the games they have in store and is able to manage their products/ games efficiently.
 
 ## 2 Process Description
-- Activity Name: System Design
+Activity Name: System Design
 - Acitvity Description: Build High-Level design of the Game Inventory Management system, which includes the Class Diagram and System Architecture.
 - Enterance Criteria: Requirements Document
 - Exit Criteria: High-Level Game Invenetory Management Class Diagram, includes all the components needed to start building the application
 
-- Activity Name: Database Design
+
+Activity Name: Database Design
 - Acitvity Description: Build High-Level database design of the Game Inventory Management system
 - Enterance Criteria: System Design
 - Exit Criteria: High-Level Database that includes the ER Diagram for the Game Inventory Management System 
 
-- Activity Name: UI/UX Prototyping
+
+Activity Name: UI/UX Prototyping
 - Acitvity Description: Build High-Level front-end application that fullfills all the components related to the Game Inventory Management System
 - Enterance Criteria: System Design
 - Exit Criteria: High-Level fully functional Figma prototype of the application 
