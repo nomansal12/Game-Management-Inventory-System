@@ -9,3 +9,5 @@
 ## Uses case from the employee that does not need to meet a requirements are ViewInventory, AddNewGame, UpdateGameDetails, and RemoveGame.
 
 ## User wants to make a payment for a game. The precondition is that the user needs to create an account. But before the user can create an account either a pre condition Add to Cart OR ViewCart must be met.
+
+## The System will DisplayLoginError or VerifyPassword. The precondition is that the user must login.
