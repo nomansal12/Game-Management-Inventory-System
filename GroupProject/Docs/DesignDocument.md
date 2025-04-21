@@ -22,6 +22,7 @@ The Inventory Management Server is the main brain for the system and handles all
 
 ### 2.2 Deployment Diagram
 ![component-diagram](../Design-Team/component-diagram.png)
+
 Both server and database component will be deployed on the same hardware to avoid complexity. Only the server component will be publicy exposable as that is the only component the client app knows how to interact with.
 
 ## 3 Low-Level Design
