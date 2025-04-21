@@ -1,6 +1,6 @@
 ![Game-Store-Inventory-Management-Use-Case-Diagram.png](../Design-Team/Game-Store-Inventory-Management-Use-Case-Diagram.png)
 
-Nicholas Kong
+Author: Nicholas Kong
 
 Uses case from the user that does not need to meet a requirements are BrowseGames and ViewGameDetails.
 
