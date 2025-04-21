@@ -30,5 +30,3 @@ Activity Name: UI/UX Prototyping
     -   Works on server component and database for the applications.
 - Noman (UI/UX Developer)
     -  Develops the front end for the application.
-- Thomas (?)
-    - 
