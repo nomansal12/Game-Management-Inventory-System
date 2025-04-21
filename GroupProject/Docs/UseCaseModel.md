@@ -1,4 +1,4 @@
-[Game-Store-Inventory-Management-Use-Case-Diagram.png](https://postimg.cc/5XNqc4rg)
+![Game-Store-Inventory-Management-Use-Case-Diagram.png](../Design-Team/Game-Store-Inventory-Management-Use-Case-Diagram.png)
 
 Nicholas Kong
 
