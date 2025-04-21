@@ -32,6 +32,7 @@ Both server and database component will be deployed on the same hardware to avoi
 
 ### 3.2 Other Diagrams
 ![state-machine](../Design-Team/state-machine.png)
+
 The state diagram shows CRUD actions that a user may do when interacting with the app. It shows how the app will send a request to the server, and the server will then do a database operation depending on the request recieved. It will then send a reply back to the app to let it know the operation is complete.
 
 ## 4 User Interface Design
