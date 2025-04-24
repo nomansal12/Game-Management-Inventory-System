@@ -5,13 +5,13 @@
 ## 1 Design Considerations
 
 ### 1.1 Assumptions
-The software is only meant for Game Store Inventory Management. Use outside that is not supported. The server component has to be deployed on supported hardware that is publicy exposable so that clients can interact with it. The clients are the Android devices that will interact with the system. Thus, it is expected to download the client app that will allow interaction with the system.
+The software is only meant for Game Store Inventory Management. Use outside that is not supported. It has to be deployed on an Android device that will be shared with all the employees and users.
 
 ### 1.2 Constraints
 No constraints at this time.
 
 ### 1.3 System Environment
-The server will run on a virtual private server (vps) from any of the popular cloud providers for reliability. The database software that the server will interact with will run on the same vps. Client devices are Android devices running at minimum Android 11. The system environment requires Java 21 LTS.
+The Inventory Management will be deployed on a physical Android device. The minimum version is Android 8.1. The Software will included an embedded database that will persist the data.
 
 ## 2 Architectural Design
 
