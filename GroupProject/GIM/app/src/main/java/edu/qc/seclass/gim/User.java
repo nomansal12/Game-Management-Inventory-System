@@ -2,18 +2,18 @@ package edu.qc.seclass.gim;
 
 public class User {
     private int id;
-    private string username;
-    private string password;
+    private String username;
+    private String password;
 
     public User() {
         id = -1;
     }
 
-    public void setUsername(string name) {
+    public void setUsername(String name) {
         username = name;
     }
 
-    public void setPassword(string pass) {
+    public void setPassword(String pass) {
         password = pass;
     }
 
