@@ -1,4 +1,4 @@
 package edu.qc.seclass.gim;
 
-public class Stock {
+public class Video {
 }
