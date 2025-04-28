@@ -1,6 +1,11 @@
 package edu.qc.seclass.gim;
 
+//import static edu.qc.seclass.gim.R.id.view3;
+
+import android.annotation.SuppressLint;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +14,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+    private User loginUser = new User();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,5 +28,26 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
         */
+
+        Button lButton = (Button) findViewById(R.id.view3);
+        lButton.setOnClickListener(buttonListener);
     }
+
+    private View.OnClickListener buttonListener = new View.OnClickListener() {
+        public void onClick(View v) {
+            // do something when the button is clicked
+            // Yes we will handle click here but which button clicked??? We don't know
+            switch(v.getId()) {
+                case R.id.view3:
+                    String username = "";
+                    String password = "";
+                    if(loginUser.isUser()) {
+                        
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    };
 }
