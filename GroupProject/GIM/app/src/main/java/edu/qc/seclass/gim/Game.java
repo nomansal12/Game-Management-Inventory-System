@@ -20,6 +20,9 @@ public class Game{
     private String averagePlayLength;
 
     // Default constructor
+    public Game() {
+        this.product = new Product(); // Initialize the embedded Product
+    }
     public Game(int id, String sku, String name, String brand, Double price, String description, String image, int stock, String genre, String age_rating, String multiplayer, String difficulty, String average_play_length) {
         this.product = new Product(); // Initialize the embedded Product
     }
