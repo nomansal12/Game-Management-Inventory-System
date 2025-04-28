@@ -1,35 +1,38 @@
 package edu.qc.seclass.gim;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "users")
 public class User {
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id")
     private int id;
+    @ColumnInfo(name = "username")
     private String username;
+    @ColumnInfo(name = "password")
     private String password;
     private boolean existingUser;
 
-    public User(int id, String username, String password) {
-        this.id = id;
+    public User(String username, String password) {
         this.username = username;
         this.password = password;
         this.existingUser = true;
     }
 
     public User() {
-        this.id = -1;
         this.username = "";
         this.password = "";
         this.existingUser = true;
     }
 
     public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
+        return this.id;
     }
 
     public String getUsername() {
-        return username;
+        return this.username;
     }
 
     public void setUsername(String username) {
@@ -37,7 +40,7 @@ public class User {
     }
 
     public String getPassword() {
-        return password;
+        return this.password;
     }
 
     public void setPassword(String password) {
@@ -45,7 +48,7 @@ public class User {
     }
 
     public boolean isUser() {
-        return existingUser;
+        return this.existingUser;
     }
 
     //public  searchProduct(string search) {

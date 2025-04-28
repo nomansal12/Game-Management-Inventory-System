@@ -5,7 +5,7 @@ public class Customer extends User {
     private Product[] cart;
 
     public Customer(int id, String username, String password, Double wallet, Product[] cart) {
-        super(id, username, password);
+        super(username, password);
         this.wallet = wallet;
         this.cart = cart;
     }
