@@ -6,6 +6,7 @@ import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,12 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
     private User loginUser = new User();
+    private EditText gameNameEditText;
+
+    private Button addGameButton;
+
+    private GameDao gameDao;
+    private AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

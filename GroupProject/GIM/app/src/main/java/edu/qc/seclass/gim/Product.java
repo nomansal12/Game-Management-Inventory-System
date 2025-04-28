@@ -1,17 +1,42 @@
 package edu.qc.seclass.gim;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "products")
 public class Product {
-    private int id;
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id")
+    private long id;
+
+    @ColumnInfo(name = "sku")
     private String sku;
+
+    @ColumnInfo(name = "name")
     private String name;
+
+    @ColumnInfo(name = "brand")
     private String brand;
-    private Double price;
+
+    @ColumnInfo(name = "price")
+    private double price;
+
+    @ColumnInfo(name = "description")
     private String description;
-    private String image;
+
+    @ColumnInfo(name = "image")
+    private String image; // Could store the image URL or a path to a local resource
+
+    @ColumnInfo(name = "stock")
     private int stock;
 
-    public Product(int id, String sku, String name, String brand, Double price, String description, String image, int stock) {
-        this.id = id;
+    // Default constructor (required by Room)
+    public Product() {
+    }
+
+    // Constructor with all fields (except id, which is auto-generated)
+    public Product(String sku, String name, String brand, double price, String description, String image, int stock) {
         this.sku = sku;
         this.name = name;
         this.brand = brand;
@@ -20,27 +45,31 @@ public class Product {
         this.image = image;
         this.stock = stock;
     }
-    public int getId() {
+
+    public void setSku(String sku)
+    {
+        this.sku = sku;
+    }
+    // Getters
+    public long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(long id) {
         this.id = id;
     }
 
+
     public String getSku() {
         return sku;
-    }
-
-    public void setSku(String sku) {
-        this.sku = sku;
     }
 
     public String getName() {
         return name;
     }
 
-    public void setName(String name) {
+    public void setName(String name)
+    {
         this.name = name;
     }
 
@@ -49,14 +78,24 @@ public class Product {
     }
 
     public void setBrand(String brand) {
+
         this.brand = brand;
     }
 
-    public Double getPrice() {
+
+    public int getStock() {
+        return stock;
+    }
+
+    public void setStock(int stock) {
+        this.stock = stock;
+    }
+
+    public double getPrice() {
         return price;
     }
 
-    public void setPrice(Double price) {
+    public void setPrice(double price) {
         this.price = price;
     }
 
@@ -76,11 +115,6 @@ public class Product {
         this.image = image;
     }
 
-    public int getStock() {
-        return stock;
-    }
 
-    public void setStock(int stock) {
-        this.stock = stock;
-    }
+
 }
