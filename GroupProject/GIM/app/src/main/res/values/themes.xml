@@ -1,5 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.GMIS_APPLICATION" parent="android:Theme.Material.Light.NoActionBar" />
+    // this code fixes the crash
+   <style name="Theme.GMIS_APPLICATION" parent="Theme.AppCompat.Light.NoActionBar" />style
+
+
+    //code below will crash the app because of activity not using a Theme.AppCompat theme
+    <!--<style name="Theme.GMIS_APPLICATION" parent="android:Theme.Material.Light.NoActionBar" />-->
+
 </resources>
