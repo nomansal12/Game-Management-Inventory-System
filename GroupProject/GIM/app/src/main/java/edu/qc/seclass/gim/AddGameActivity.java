@@ -1,17 +1,14 @@
 package edu.qc.seclass.gim;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.room.Room;
 
-import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
 
 
-
+/*
 public class AddGameActivity extends AppCompatActivity {
 
     private EditText gameNameEditText;
@@ -20,7 +17,6 @@ public class AddGameActivity extends AppCompatActivity {
 
     private GameDao gameDao;
     private AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,7 +45,6 @@ public class AddGameActivity extends AppCompatActivity {
             }
         });
     }
-
     private void insertNewGame() {
         // Get the text from the EditText
         String gameName = gameNameEditText.getText().toString().trim();
@@ -64,7 +59,7 @@ public class AddGameActivity extends AppCompatActivity {
 
 
         // Create a new Game object
-        Game game = new Game();
+        Game game = new Game(id, sku, name, brand, price, description, image, stock, genre, age_rating, multiplayer, difficulty, average_play_length);
 
         // newGame.setSku("GAME001");
         //game.setGameId(123);
@@ -91,4 +86,4 @@ public class AddGameActivity extends AppCompatActivity {
             });
         }).start();
     }
-}
+}*/

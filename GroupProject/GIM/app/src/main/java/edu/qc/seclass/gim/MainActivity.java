@@ -1,6 +1,8 @@
 package edu.qc.seclass.gim;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.EditText;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +11,12 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
+    private EditText gameNameEditText;
+
+    private Button addGameButton;
+
+    private GameDao gameDao;
+    private AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
