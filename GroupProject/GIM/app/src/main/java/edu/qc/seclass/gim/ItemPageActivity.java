@@ -32,7 +32,7 @@ public class ItemPageActivity extends AppCompatActivity {
 
         //Button lButton = (Button) findViewById(R.id.view3);
         //lButton.setOnClickListener(buttonListener);
-        Intent loginIntent = getIntent();
+        //Intent loginIntent = getIntent();
 
     }
 }

@@ -43,7 +43,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Get the GameDao instance
         gameDao = gameDatabase.gameDao();
-
+/*
         // Example: Button click listener to trigger the game insertion
         addGameButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -51,10 +51,11 @@ public class MainActivity extends AppCompatActivity {
                 insertNewGame();
             }
         });
-        
+        */
 
         Button lButton = (Button) findViewById(R.id.view3);
         lButton.setOnClickListener(buttonListener);
+        addGameButton.setOnClickListener(buttonListener);
     }
 
     private void insertNewGame() {
@@ -106,6 +107,7 @@ public class MainActivity extends AppCompatActivity {
     private View.OnClickListener buttonListener = new View.OnClickListener() {
         public void onClick(View v) {
             int loginID = R.id.view3;
+            int addGameID = R.id.gameAddButton;
             int buttonID = v.getId();
             // do something when the button is clicked
             // Yes we will handle click here but which button clicked??? We don't know
@@ -117,10 +119,12 @@ public class MainActivity extends AppCompatActivity {
                 loginUser.setUsername(login1);
                 loginUser.setPassword(login2);
                 if(loginUser.isUser()) {
-                    Intent itemPageIntent = new Intent(getApplicationContext(), ItemPageActivity.class);
+                    Intent itemPageIntent = new Intent(MainActivity.this, ItemPageActivity.class);
                     //itemPageIntent.putExtra(LOGIN_USER, loginUser);
                     startActivity(itemPageIntent);
                 }
+            } else if (buttonID == addGameID) {
+                insertNewGame();
             }
         }
     };
