@@ -1,0 +1,74 @@
+{
+  "xbox_series_games": [
+    {
+      "sku": "XBSX-SF-STD",
+      "name": "Starfield",
+      "brand": "Bethesda Game Studios",
+      "price": 69.99,
+      "description": "Starfield is the first new universe in over 25 years from Bethesda Game Studios, the award-winning creators of The Elder Scrolls V: Skyrim and Fallout 4.",
+      "image": "starfield.jpg",
+      "stock": 78,
+      "genre": "RPG, Open World, Sci-Fi",
+      "ageRating": "M",
+      "multiplayer": "Single Player",
+      "difficulty": "Medium",
+      "averagePlayLength": "50-100+ hours"
+    },
+    {
+      "sku": "XBSX-FH5-STD",
+      "name": "Forza Horizon 5",
+      "brand": "Xbox Game Studios",
+      "price": 59.99,
+      "description": "Lead breathtaking expeditions across the vibrant and ever-evolving open world landscapes of Mexico with limitless, fun driving action in hundreds of the world's greatest cars.",
+      "image": "forza_horizon_5.jpg",
+      "stock": 92,
+      "genre": "Racing, Open World",
+      "ageRating": "E",
+      "multiplayer": "2-12 Players (Online)",
+      "difficulty": "Adjustable",
+      "averagePlayLength": "20-40+ hours"
+    },
+    {
+      "sku": "XBSX-HW-STD",
+      "name": "Hellblade II: Senua's Saga",
+      "brand": "Ninja Theory",
+      "price": 49.99,
+      "description": "The sequel to the award-winning Hellblade: Senua's Sacrifice, Senua returns in a brutal journey of survival through the myth and torment of Viking Iceland.",
+      "image": "hellblade_2.jpg",
+      "stock": 68,
+      "genre": "Action-Adventure, Psychological Horror",
+      "ageRating": "M",
+      "multiplayer": "Single Player",
+      "difficulty": "Medium",
+      "averagePlayLength": "8-10 hours"
+    },
+    {
+      "sku": "XBSX-ACSH-STD",
+      "name": "Assassin's Creed Shadows",
+      "brand": "Ubisoft",
+      "price": 69.99,
+      "description": "Become a lethal shinobi Assassin and a powerful legendary samurai in feudal Japan.",
+      "image": "assassins_creed_shadows_xbox.jpg",
+      "stock": 62,
+      "genre": "Action-Adventure, Stealth",
+      "ageRating": "M",
+      "multiplayer": "Single Player",
+      "difficulty": "Medium",
+      "averagePlayLength": "40-60+ hours"
+    },
+    {
+      "sku": "XBSX-DOOMDA-STD",
+      "name": "DOOM: The Dark Ages",
+      "brand": "id Software",
+      "price": 69.99,
+      "description": "A single-player, action FPS prequel to the critically acclaimed DOOM (2016) and DOOM Eternal. You are the DOOM Slayer, the legendary demon-killing warrior fighting endlessly against Hell.",
+      "image": "doom_the_dark_ages.jpg",
+      "stock": 58,
+      "genre": "First-Person Shooter, Action",
+      "ageRating": "M",
+      "multiplayer": "Single Player",
+      "difficulty": "Hard",
+      "averagePlayLength": "TBD"
+    }
+  ]
+}

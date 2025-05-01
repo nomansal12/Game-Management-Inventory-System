@@ -1,0 +1,74 @@
+{
+  "ps5_games": [
+    {
+      "sku": "PS5-GOWR-STD",
+      "name": "God of War Ragnarök",
+      "brand": "Sony Interactive Entertainment",
+      "price": 69.99,
+      "description": "Fimbulwinter is well underway. Kratos and Atreus must journey to each of the Nine Realms in search of answers as Asgardian forces prepare for a prophesied battle that will end the world.",
+      "image": "god_of_war_ragnarok.jpg",
+      "stock": 85,
+      "genre": "Action-Adventure, RPG",
+      "ageRating": "M",
+      "multiplayer": "Single Player",
+      "difficulty": "Medium-Hard",
+      "averagePlayLength": "40-60+ hours"
+    },
+    {
+      "sku": "PS5-ER-STD",
+      "name": "Elden Ring",
+      "brand": "FromSoftware",
+      "price": 59.99,
+      "description": "Rise, Tarnished, and be guided by grace to wield the power of the Elden Ring and become an Elden Lord in the Lands Between.",
+      "image": "elden_ring.jpg",
+      "stock": 70,
+      "genre": "Action RPG, Open World",
+      "ageRating": "M",
+      "multiplayer": "1-4 Players (Online Co-op/PvP)",
+      "difficulty": "Very Hard",
+      "averagePlayLength": "60-100+ hours"
+    },
+    {
+      "sku": "PS5-SM2-STD",
+      "name": "Marvel's Spider-Man 2",
+      "brand": "Sony Interactive Entertainment",
+      "price": 69.99,
+      "description": "Spider-Men Peter Parker and Miles Morales return for an exciting new adventure in the critically acclaimed Marvel's Spider-Man franchise for PS5.",
+      "image": "marvels_spider_man_2.jpg",
+      "stock": 90,
+      "genre": "Action-Adventure, Superhero",
+      "ageRating": "T",
+      "multiplayer": "Single Player",
+      "difficulty": "Medium",
+      "averagePlayLength": "20-30 hours"
+    },
+    {
+      "sku": "PS5-ACSH-STD",
+      "name": "Assassin's Creed Shadows",
+      "brand": "Ubisoft",
+      "price": 69.99,
+      "description": "Embark on a huge new Assassin's Creed adventure set in feudal Japan. Become a lethal shinobi Assassin and a powerful legendary samurai as you explore a beautiful open world in a time of chaos.",
+      "image": "assassins_creed_shadows.jpg",
+      "stock": 65,
+      "genre": "Action-Adventure, Stealth",
+      "ageRating": "M",
+      "multiplayer": "Single Player",
+      "difficulty": "Medium",
+      "averagePlayLength": "40-60+ hours"
+    },
+    {
+      "sku": "PS5-DS2-STD",
+      "name": "Death Stranding 2: On The Beach",
+      "brand": "Kojima Productions",
+      "price": 69.99,
+      "description": "Embark on an inspiring mission of human connection beyond the UCA. Sam – with companions by his side – sets out on a new journey to save humanity from extinction.",
+      "image": "death_stranding_2.jpg",
+      "stock": 55,
+      "genre": "Action, Adventure",
+      "ageRating": "M",
+      "multiplayer": "Single Player",
+      "difficulty": "Medium",
+      "averagePlayLength": "TBD"
+    }
+  ]
+}

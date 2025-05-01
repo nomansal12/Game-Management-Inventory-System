@@ -7,7 +7,6 @@ import androidx.room.PrimaryKey;
 @Entity
 public class Game{
 
-    @PrimaryKey(autoGenerate = true)
     private int gameId;
 
     @Embedded
@@ -23,7 +22,8 @@ public class Game{
     public Game() {
         this.product = new Product(); // Initialize the embedded Product
     }
-    public Game(int id, String sku, String name, String brand, Double price, String description, String image, int stock, String genre, String age_rating, String multiplayer, String difficulty, String average_play_length) {
+
+    public Game(String sku, String name, String brand, Double price, String description, String image, int stock, String genre, String age_rating, String multiplayer, String difficulty, String average_play_length) {
         this.product = new Product(); // Initialize the embedded Product
     }
 
@@ -61,16 +61,72 @@ public class Game{
         this.product.setSku(sku);
     }
 
+    public String getName()
+    {
+        return product.getName();
+    }
+
     public void setName(String name)
     {
         this.product.setName(name);
 
     }
 
+    public String getBrand()
+    {
+        return product.getBrand();
+    }
+
+    public void setBrand(String brand){
+        this.product.setBrand(brand);
+
+    }
+
+    public double getPrice()
+    {
+        return product.getPrice();
+    }
+
+    public void setPrice(double price){
+        this.product.setPrice(price);
+    }
+
+    public String getDescription()
+    {
+        return product.getDescription();
+    }
+
+    public void setDescription(String description){
+        product.setDescription(description);
+    }
+
     // Setters for the embedded Product (if needed)
     public void setProduct(Product product) {
         this.product = product;
     }
+
+   public String getImage()
+   {
+       return product.getImage();
+
+   }
+
+   public void setImage(String image){
+        product.setImage(image);
+   }
+
+   public int getStock()
+   {
+       return product.getStock();
+   }
+
+   public void setStock(int stock)
+   {
+       product.setStock(stock);
+   }
+
+
+
 
     // Getters and setters for the additional game-specific properties
     public String getGenre() {
@@ -104,6 +160,7 @@ public class Game{
     public void setDifficulty(String difficulty) {
         this.difficulty = difficulty;
     }
+
 
     public String getAveragePlayLength() {
         return averagePlayLength;
