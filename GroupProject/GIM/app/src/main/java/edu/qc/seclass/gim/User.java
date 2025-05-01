@@ -3,12 +3,11 @@ package edu.qc.seclass.gim;
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-
-@Entity(tableName = "users")
+@Entity(tableName = "user")
 public class User {
     @PrimaryKey(autoGenerate = true)
-    @ColumnInfo(name = "id")
-    private int id;
+    @ColumnInfo(name = "user_id")
+    private int user_id;
     @ColumnInfo(name = "username")
     private String username;
     @ColumnInfo(name = "password")
@@ -27,8 +26,8 @@ public class User {
         this.existingUser = true;
     }
 
-    public int getId() {
-        return this.id;
+    public int getUserId() {
+        return this.user_id;
     }
 
     public String getUsername() {

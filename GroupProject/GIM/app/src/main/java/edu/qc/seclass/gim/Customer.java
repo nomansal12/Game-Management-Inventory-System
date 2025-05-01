@@ -1,13 +1,16 @@
 package edu.qc.seclass.gim;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+
+@Entity(tableName = "customers")
 public class Customer extends User {
+    @ColumnInfo(name = "wallet")
     private Double wallet;
     private Product[] cart;
 
-    public Customer(int id, String username, String password, Double wallet, Product[] cart) {
+    public Customer(String username, String password) {
         super(username, password);
-        this.wallet = wallet;
-        this.cart = cart;
     }
 
     public Double getWallet() {
