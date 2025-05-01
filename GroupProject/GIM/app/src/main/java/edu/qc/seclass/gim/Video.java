@@ -1,18 +1,43 @@
 package edu.qc.seclass.gim;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "Video")
 public class Video extends Game {
+
+    @ColumnInfo(name = "format")
     private String format;
+
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "videoid")
+    private long videoid;
+    @ColumnInfo(name = "platform")
     private String platform;
+    @ColumnInfo(name = "multiplayer_type")
     private String multiplayer_type;
+    @ColumnInfo(name = "esrb_rating")
     private String esrb_rating;
+    @ColumnInfo(name = "publisher")
     private String publisher;
+    @ColumnInfo(name = "developer")
     private String developer;
+    @ColumnInfo(name = "condition")
     private String condition;
+    @ColumnInfo(name = "edition")
     private String edition;
 
-    public Video(int id, String sku, String name, String brand, Double price, String description, String image, int stock, String genre, String age_rating, String multiplayer, String difficulty, String average_play_length, String format, String platform, String multiplayer_type, String esrb_rating, String publisher, String developer, String condition, String edition) {
-        super(id, sku, name, brand, price, description, image, stock, genre, age_rating, multiplayer, difficulty, average_play_length);
-        this.format = format;
+    @Ignore
+    public Video() {
+        super();
+    }
+
+    public Video(String platform, String multiplayer_type, String esrb_rating, String publisher, String developer, String condition, String edition)
+    {
+       // super(sku, name,  brand, price, description,  image, stock,  genre, ageRating,  multiplayer,  difficulty, averagePlayLength) {
+
         this.platform = platform;
         this.multiplayer_type = multiplayer_type;
         this.esrb_rating = esrb_rating;
@@ -27,7 +52,10 @@ public class Video extends Game {
     }
 
     public void setFormat(String format) {
+
         this.format = format;
+
+
     }
 
     public String getPlatform() {
@@ -84,5 +112,14 @@ public class Video extends Game {
 
     public void setEdition(String edition) {
         this.edition = edition;
+    }
+
+    public long getVideoid() {
+        return videoid;
+
+    }
+
+    public void setVideoid(long videoid) {
+        this.videoid = videoid;
     }
 }
