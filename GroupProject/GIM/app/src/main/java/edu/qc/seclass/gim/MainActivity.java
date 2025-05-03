@@ -32,11 +32,6 @@ public class MainActivity extends AppCompatActivity {
         // EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-
-        // Initialize the EditText and Button by finding their IDs in the layout
-        gameNameEditText = findViewById(R.id.gameNameEditText);
-        addGameButton = findViewById(R.id.gameAddButton);
-
         // Initialize the Room database (do this only once per application lifecycle)
         // "game_database" is the database name
         gameDatabase = Room.databaseBuilder(getApplicationContext(), AppDatabase.class, "game_database").build();
@@ -55,7 +50,6 @@ public class MainActivity extends AppCompatActivity {
 
         Button lButton = (Button) findViewById(R.id.view3);
         lButton.setOnClickListener(buttonListener);
-        addGameButton.setOnClickListener(buttonListener);
     }
 
     private void insertNewGame() {
@@ -107,7 +101,6 @@ public class MainActivity extends AppCompatActivity {
     private View.OnClickListener buttonListener = new View.OnClickListener() {
         public void onClick(View v) {
             int loginID = R.id.view3;
-            int addGameID = R.id.gameAddButton;
             int buttonID = v.getId();
             // do something when the button is clicked
             // Yes we will handle click here but which button clicked??? We don't know
@@ -123,8 +116,6 @@ public class MainActivity extends AppCompatActivity {
                     //itemPageIntent.putExtra(LOGIN_USER, loginUser);
                     startActivity(itemPageIntent);
                 }
-            } else if (buttonID == addGameID) {
-                insertNewGame();
             }
         }
     };
