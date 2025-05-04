@@ -14,8 +14,6 @@ public interface GameDao {
     @Insert
     void insertAll(List<Video> games);
 
-
-
     @Update
     void update(Video game);
 

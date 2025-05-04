@@ -1,5 +1,6 @@
 package edu.qc.seclass.gim;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -21,25 +22,72 @@ public class MainActivity extends AppCompatActivity {
     private EditText gameNameEditText;
     private Button addGameButton;
     private AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
+
+    public static CustomerDatabase customerDatabase;
+
     private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
     private GameDao gameDao;
 
+    EditText editNameText;
+    EditText editTextTextPassword;
+    View loginButton; // Use View since it's a <View> in your XML
+    View createAccountButton; // Use View since it's a <View> in your XML
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         // EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        editNameText = findViewById(R.id.editNameText);
+        editTextTextPassword = findViewById(R.id.editTextTextPassword);
+        loginButton = findViewById(R.id.loginButton);
+
+        createAccountButton = findViewById(R.id.createAccountButton);
+
+
+
+        loginButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String username = editNameText.getText().toString().trim();
+                String password = editTextTextPassword.getText().toString().trim();
+
+                if (username.isEmpty() || password.isEmpty()) {
+                    Toast.makeText(MainActivity.this, "Please enter both username and password", Toast.LENGTH_SHORT).show();
+                } else {
+                    // Proceed with your login logic here
+                    Toast.makeText(MainActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
+                    // For example, you might call a function to authenticate the user.
+                    // yourLoginFunction(username, password);
+                }
+            }
+        });
+        // Set an OnClickListener to the button
+
+        createAccountButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                    // Create an Intent to start ActivityItemPage
+                    Intent intent = new Intent(MainActivity.this, CreateAccountPage.class); // Corrected class name
+                    startActivity(intent); // Start the new activity
+
+            }
+        });
 
 
         // Initialize the EditText and Button by finding their IDs in the layout
-        gameNameEditText = findViewById(R.id.gameNameEditText);
-        addGameButton = findViewById(R.id.gameAddButton);
+       // gameNameEditText = findViewById(R.id.gameNameEditText);
+       // addGameButton = findViewById(R.id.gameAddButton);
 
         // Initialize the Room database (do this only once per application lifecycle)
         // "game_database" is the database name
         gameDatabase = Room.databaseBuilder(getApplicationContext(), AppDatabase.class, "games_database")
                 .fallbackToDestructiveMigration().build();
+
+        customerDatabase = Room.databaseBuilder(getApplicationContext(), CustomerDatabase.class, "customer_database")
+                .fallbackToDestructiveMigration().build();
+
 
 
 
@@ -47,28 +95,24 @@ public class MainActivity extends AppCompatActivity {
         // Get the GameDao instance
         gameDao = gameDatabase.gameDao();
 
+
+
+
+
         // save the game to the database
         String file = JsonReader.readJsonFromAssets(this, "switch_games.json");
 
         ArrayList<Video> games = JsonParser.parseGameData(file);
 
 
-        call(games);
+        processGameDataFromAsset(games);
 
 
 
     }
 
-//    public void call(ArrayList<Game> games){
-//        databaseExecutor.execute(() -> {
-//            gameDao.insertAll(games);
-//            this.runOnUiThread(() -> {
-//                Toast.makeText(this, "Game added successfully", Toast.LENGTH_SHORT).show();
-//            });
-//        });
-//    }
 
-    public void call(ArrayList<Video> games) {
+    public void processGameDataFromAsset(ArrayList<Video> games) {
         databaseExecutor.execute(() -> {
             List<Video> gamesToInsert = new ArrayList<>();
             for (Video newGame : games) {
@@ -98,6 +142,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
 
+    public static CustomerDatabase getCustomerDatabase() {
+        return customerDatabase;
+    }
 
 
 }

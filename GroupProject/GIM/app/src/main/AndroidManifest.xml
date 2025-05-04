@@ -23,6 +23,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-    </application>
+
+
+        <activity android:name=".CreateAccountPage" />
+        <activity android:name=".ActivityItemPage" />  </application>
+
+
 
 </manifest>
