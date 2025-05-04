@@ -42,6 +42,7 @@ public class CreateAccountPage extends AppCompatActivity {
 
 
         // Initialize UI elements
+
         newUsernameEditText = findViewById(R.id.newUsernameEditText); //  Add these to activity_create_account_page.xml
         newPasswordEditText = findViewById(R.id.newPasswordEditText);
         createAccountButton = findViewById(R.id.createAccountButton);
@@ -66,9 +67,7 @@ public class CreateAccountPage extends AppCompatActivity {
                     byte[] hashedPasswordBytes = PasswordSaltGenerator.hashPasswordWithSalt(newPassword, encodedSalt);
                     String encodedHashedPassword = Base64.getEncoder().encodeToString(hashedPasswordBytes);
 
-                    System.out.println("Original Password: " + newPassword);
-                    System.out.println("Generated Salt: " + encodedSalt);
-                    System.out.println("Hashed Password (with Salt): " + encodedHashedPassword);
+
 
                     User newCustomer = new User(newUsername,  encodedHashedPassword, encodedSalt);
 
@@ -77,28 +76,16 @@ public class CreateAccountPage extends AppCompatActivity {
                                 userDao.insert(newCustomer);
                     });
 
-                    //customerDao.insert(newCustomer); // Use the DAO's insert method
 
 
-                    // --- Verification Example (Simulating Login) ---
-                    //String enteredPassword = newPassword;
-                  //  String storedSalt = encodedSalt; // In a real system, you'd retrieve this from storage
-                  //  String storedHashedPassword = encodedHashedPassword; // Retrieved from storage
-
-                  //  if (PasswordSaltGenerator.verifyPassword(enteredPassword, storedHashedPassword, storedSalt)) {
-                   //     System.out.println("\nPassword verification successful!");
-                   // } else {
-                   //     System.out.println("\nPassword verification failed!");
-                   // }
-
-               } catch (NoSuchAlgorithmException e) {
-              //      System.err.println("Error: SHA-256 algorithm not available.");
-               //     e.printStackTrace();
+                } catch (NoSuchAlgorithmException e) {
+                  System.err.println("Error: SHA-256 algorithm not available.");
+                   e.printStackTrace();
                 }
                 //  Implement your account creation logic here (e.g., check if username exists, add to database)
                 // For now, just show a success message
-                Toast.makeText(CreateAccountPage.this, "Account created successfully! Username: " + newUsername, Toast.LENGTH_SHORT).show();
-                finish(); //  Close the activity and go back.
+                    Toast.makeText(CreateAccountPage.this, "Account created successfully! Username: " + newUsername, Toast.LENGTH_SHORT).show();
+                    finish(); //  Close the activity and go back.
             }
         });
     }

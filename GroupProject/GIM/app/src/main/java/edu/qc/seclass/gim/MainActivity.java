@@ -54,14 +54,50 @@ public class MainActivity extends AppCompatActivity {
 
                 if (username.isEmpty() || password.isEmpty()) {
                     Toast.makeText(MainActivity.this, "Please enter both username and password", Toast.LENGTH_SHORT).show();
-                } else {
-                    // Proceed with your login logic here
-                    Toast.makeText(MainActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
-                    // For example, you might call a function to authenticate the user.
-                    // yourLoginFunction(username, password);
+                    return; // Important: Exit the listener if fields are empty
                 }
+
+                databaseExecutor.execute(new Runnable() {  // Use the ExecutorService
+                    @Override
+                    public void run() {
+                        UserDao userDao = getCustomerDatabase().userDao(); // Get DAO on background thread
+                        User user = userDao.getUserByUsername(username); //Corrected to User
+
+                        if (user != null) {
+                            // User found, now verify password
+                            boolean passwordValid = PasswordSaltGenerator.verifyPassword(password, user.getHashedPassword(), user.getSalt());
+                            if (passwordValid) {
+                                runOnUiThread(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        Intent intent = new Intent(MainActivity.this, LoginSuccessful.class); // Corrected class name
+                                        Toast.makeText(MainActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
+                                        // Start your activity
+                                        startActivity(intent); // Start the new activity
+
+                                    }
+                                });
+                            } else {
+                                runOnUiThread(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        Toast.makeText(MainActivity.this, "Login failed: Incorrect password", Toast.LENGTH_SHORT).show();
+                                    }
+                                });
+                            }
+                        } else {
+                            runOnUiThread(new Runnable() {
+                                @Override
+                                public void run() {
+                                    Toast.makeText(MainActivity.this, "Login failed: User not found", Toast.LENGTH_SHORT).show();
+                                }
+                            });
+                        }
+                    }
+                });
             }
         });
+
         // Set an OnClickListener to the button
 
         createAccountButton.setOnClickListener(new View.OnClickListener() {
@@ -75,11 +111,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-
-        // Initialize the EditText and Button by finding their IDs in the layout
-       // gameNameEditText = findViewById(R.id.gameNameEditText);
-       // addGameButton = findViewById(R.id.gameAddButton);
-
         // Initialize the Room database (do this only once per application lifecycle)
         // "game_database" is the database name
         gameDatabase = Room.databaseBuilder(getApplicationContext(), AppDatabase.class, "games_database")
@@ -88,16 +119,8 @@ public class MainActivity extends AppCompatActivity {
         customerDatabase = Room.databaseBuilder(getApplicationContext(), CustomerDatabase.class, "customer_database")
                 .fallbackToDestructiveMigration().build();
 
-
-
-
-
         // Get the GameDao instance
         gameDao = gameDatabase.gameDao();
-
-
-
-
 
         // save the game to the database
         String file = JsonReader.readJsonFromAssets(this, "switch_games.json");
