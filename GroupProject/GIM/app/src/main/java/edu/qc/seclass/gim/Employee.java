@@ -27,5 +27,7 @@ public class Employee extends User {
 
     public Employee(String username, String password) {
         super(username, password);
+    public Employee(String username, String hashedPassword, String salt) {
+        super(username, hashedPassword, salt);
     }
 }

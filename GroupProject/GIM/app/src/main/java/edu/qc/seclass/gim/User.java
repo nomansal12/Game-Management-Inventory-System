@@ -1,23 +1,24 @@
 package edu.qc.seclass.gim;
 
-import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
-@Entity(tableName = "user")
+
+@Entity(tableName = "User")
+
 public class User {
     @PrimaryKey(autoGenerate = true)
-    @ColumnInfo(name = "user_id")
-    private int user_id;
-    @ColumnInfo(name = "username")
+    private int id;
     private String username;
-    @ColumnInfo(name = "password")
-    private String password;
-    private boolean existingUser;
+    // private String password;
 
-    public User(String username, String password) {
+    private String hashedPassword;
+    private String salt;
+
+    public User(String username, String hashedPassword, String salt) {
+
         this.username = username;
-        this.password = password;
-        this.existingUser = true;
+        this.hashedPassword = hashedPassword;
+        this.salt = salt;
     }
 
     public User() {
@@ -38,13 +39,16 @@ public class User {
         this.username = username;
     }
 
-    public String getPassword() {
-        return this.password;
-    }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
+    public String getHashedPassword() { return this.hashedPassword; }
+
+    public String getSalt(String salt) { return this.salt; }
+
+    public void setHashedPassword(String hashedPassword) { this.hashedPassword = hashedPassword; }
+
+    public void setSalt(String salt) { this.salt = salt; }
+
+    public String getSalt(){return salt; }
 
     public boolean isUser() {
         return this.existingUser;

@@ -12,45 +12,53 @@ import java.util.List;
 public interface GameDao {
 
     @Insert
-    void insert(Game game);
+    void insertAll(List<Video> games);
 
     @Update
-    void update(Game game);
+    void update(Video game);
 
     @Delete
-    void delete(Game game);
+    void delete(Video game);
 
-    @Query("SELECT * FROM Game")
-    List<Game> getAllGames();
+    @Query("SELECT * FROM Video")
+    List<Video> getAllGames();
 
-    @Query("SELECT * FROM Game WHERE sku = :sku")
-    Game getGameBySku(String sku);
+    @Query("SELECT * FROM Video WHERE name LIKE '%' || :name || '%'")
+    List<Video> getGamesContainingName(String name);
 
-    @Query("SELECT * FROM Game WHERE name LIKE :name")
-    List<Game> getGamesByName(String name);
 
-    @Query("SELECT * FROM Game WHERE genre = :genre")
-    List<Game> getGamesByGenre(String genre);
+    @Query("SELECT * FROM Video WHERE sku = :sku")
+    Video getGameBySku(String sku);
 
-    @Query("SELECT * FROM Game WHERE ageRating = :ageRating")
-    List<Game> getGamesByAgeRating(String ageRating);
+    @Query("SELECT * FROM Video WHERE name LIKE :name")
+    List<Video> getGamesByName(String name);
 
-    @Query("SELECT * FROM Game WHERE multiplayer = :multiplayer")
-    List<Game> getGamesByMultiplayer(String multiplayer);
+    @Query("SELECT * FROM Video WHERE genre = :genre")
+    List<Video> getGamesByGenre(String genre);
 
-    @Query("SELECT * FROM Game WHERE difficulty = :difficulty")
-    List<Game> getGamesByDifficulty(String difficulty);
+    @Query("SELECT * FROM Video WHERE ageRating = :ageRating")
+    List<Video> getGamesByAgeRating(String ageRating);
 
-    @Query("SELECT * FROM Game WHERE averagePlayLength = :averagePlayLength")
-    List<Game> getGamesByAveragePlayLength(String averagePlayLength);
+    @Query("SELECT * FROM Video WHERE multiplayer = :multiplayer")
+    List<Video> getGamesByMultiplayer(String multiplayer);
 
-    @Query("SELECT * FROM Game ORDER BY name ASC")
-    List<Game> getAllGamesOrderedByName();
+    @Query("SELECT * FROM Video WHERE platform = :platform")
+    List<Video> getGamesByPlatform(String platform);
 
-    @Query("SELECT COUNT(*) FROM Game")
+
+    @Query("SELECT * FROM Video WHERE difficulty = :difficulty")
+    List<Video> getGamesByDifficulty(String difficulty);
+
+    @Query("SELECT * FROM Video WHERE averagePlayLength = :averagePlayLength")
+    List<Video> getGamesByAveragePlayLength(String averagePlayLength);
+
+    @Query("SELECT * FROM Video ORDER BY name ASC")
+    List<Video> getAllGamesOrderedByName();
+
+    @Query("SELECT COUNT(*) FROM Video")
     int getGameCount();
 
     // If needed to add more
-     @Query("SELECT * FROM Game WHERE genre = :genre AND ageRating = :ageRating")
-     List<Game> findGamesByGenreAndAgeRating(String genre, String ageRating);
+     @Query("SELECT * FROM Video WHERE genre = :genre AND ageRating = :ageRating")
+     List<Video> findGamesByGenreAndAgeRating(String genre, String ageRating);
 }
