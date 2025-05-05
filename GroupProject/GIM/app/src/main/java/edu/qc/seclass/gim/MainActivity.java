@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         // EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_signup);
 
         // Initialize the Room database (do this only once per application lifecycle)
         // "game_database" is the database name
