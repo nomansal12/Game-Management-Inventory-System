@@ -42,12 +42,10 @@ public class Customer extends User {
         this.cart = cart;
     }
 
-    @Override
     public int getId() { // Override to ensure Room uses the correct getter for the primary key
         return id;
     }
 
-    @Override
     public void setId(int id) {
         this.id = id;
     }

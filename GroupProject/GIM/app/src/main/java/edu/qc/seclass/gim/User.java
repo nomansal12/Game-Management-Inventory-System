@@ -9,7 +9,7 @@ public class User {
     @PrimaryKey(autoGenerate = true)
     private int id;
     private String username;
-   // private String password;
+    // private String password;
 
     private String hashedPassword;
     private String salt;

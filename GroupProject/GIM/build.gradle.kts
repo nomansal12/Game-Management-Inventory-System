@@ -3,7 +3,7 @@ buildscript {
 
 
     dependencies {
-        classpath("com.android.tools.build:gradle:8.9.1") // Example AGP version
+        classpath("com.android.tools.build:gradle:8.9.2") // Example AGP version
     }
 }
 

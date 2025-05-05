@@ -47,6 +47,8 @@ dependencies {
     implementation("androidx.room:room-runtime:2.7.1")
     annotationProcessor("androidx.room:room-compiler:2.7.1")
 
+    // to make request to an api using a java library
+
 }
 
 

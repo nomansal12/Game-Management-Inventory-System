@@ -23,6 +23,10 @@ public interface GameDao {
     @Query("SELECT * FROM Video")
     List<Video> getAllGames();
 
+    @Query("SELECT * FROM Video WHERE name LIKE '%' || :name || '%'")
+    List<Video> getGamesContainingName(String name);
+
+
     @Query("SELECT * FROM Video WHERE sku = :sku")
     Video getGameBySku(String sku);
 
@@ -37,6 +41,10 @@ public interface GameDao {
 
     @Query("SELECT * FROM Video WHERE multiplayer = :multiplayer")
     List<Video> getGamesByMultiplayer(String multiplayer);
+
+    @Query("SELECT * FROM Video WHERE platform = :platform")
+    List<Video> getGamesByPlatform(String platform);
+
 
     @Query("SELECT * FROM Video WHERE difficulty = :difficulty")
     List<Video> getGamesByDifficulty(String difficulty);

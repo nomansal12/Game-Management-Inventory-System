@@ -36,8 +36,9 @@ public class Video extends Game {
 
     public Video(String platform, String multiplayer_type, String esrb_rating, String publisher, String developer, String condition, String edition)
     {
-       // super(sku, name,  brand, price, description,  image, stock,  genre, ageRating,  multiplayer,  difficulty, averagePlayLength) {
+       //super(sku, name,  brand, price, description,  image, stock,  genre, ageRating,  multiplayer,  difficulty, averagePlayLength) {
 
+        this.format = format;
         this.platform = platform;
         this.multiplayer_type = multiplayer_type;
         this.esrb_rating = esrb_rating;

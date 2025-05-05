@@ -21,7 +21,7 @@ import edu.qc.seclass.gim.JsonReader;
 public class MainActivity extends AppCompatActivity {
     private EditText gameNameEditText;
     private Button addGameButton;
-    private AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
+    private static AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
 
     public static CustomerDatabase customerDatabase;
 
@@ -70,7 +70,7 @@ public class MainActivity extends AppCompatActivity {
                                 runOnUiThread(new Runnable() {
                                     @Override
                                     public void run() {
-                                        Intent intent = new Intent(MainActivity.this, LoginSuccessful.class); // Corrected class name
+                                        Intent intent = new Intent(MainActivity.this, SearchResultActivity.class); // Corrected class name
                                         Toast.makeText(MainActivity.this, "Login successful!", Toast.LENGTH_SHORT).show();
                                         // Start your activity
                                         startActivity(intent); // Start the new activity
@@ -104,12 +104,17 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                    // Create an Intent to start ActivityItemPage
-                    Intent intent = new Intent(MainActivity.this, CreateAccountPage.class); // Corrected class name
-                    startActivity(intent); // Start the new activity
+                // Create an Intent to start ActivityItemPage
+                Intent intent = new Intent(MainActivity.this, CreateAccountPage.class); // Corrected class name
+                startActivity(intent); // Start the new activity
 
             }
         });
+
+
+        // Initialize the EditText and Button by finding their IDs in the layout
+        // gameNameEditText = findViewById(R.id.gameNameEditText);
+        // addGameButton = findViewById(R.id.gameAddButton);
 
         // Initialize the Room database (do this only once per application lifecycle)
         // "game_database" is the database name
@@ -119,16 +124,39 @@ public class MainActivity extends AppCompatActivity {
         customerDatabase = Room.databaseBuilder(getApplicationContext(), CustomerDatabase.class, "customer_database")
                 .fallbackToDestructiveMigration().build();
 
+
+
+
+
         // Get the GameDao instance
         gameDao = gameDatabase.gameDao();
 
+
+
+
+        ArrayList<Video> games;
+
         // save the game to the database
-        String file = JsonReader.readJsonFromAssets(this, "switch_games.json");
+        String file = "";
 
-        ArrayList<Video> games = JsonParser.parseGameData(file);
+        file = JsonReader.readJsonFromAssets(this, "switch_games.json");
 
+        games = JsonParser.parseGameData(file);
 
         processGameDataFromAsset(games);
+
+        file = JsonReader.readJsonFromAssets(this, "ps5_games.json");
+
+        games = JsonParser.parseGameData(file);
+
+        processGameDataFromAsset(games);
+
+        file = JsonReader.readJsonFromAssets(this, "xbox_series_games.json");
+
+        games = JsonParser.parseGameData(file);
+
+        processGameDataFromAsset(games);
+
 
 
 
@@ -168,6 +196,8 @@ public class MainActivity extends AppCompatActivity {
     public static CustomerDatabase getCustomerDatabase() {
         return customerDatabase;
     }
+
+    public static AppDatabase getGameDatabase(){ return gameDatabase;}
 
 
 }
