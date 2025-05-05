@@ -1,7 +1,10 @@
 package edu.qc.seclass.gim;
 
-import android.content.Intent;
+import static edu.qc.seclass.gim.JsonParser.readApiKeyFromJson;
+
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -11,16 +14,22 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.room.Room;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
+
+
 import edu.qc.seclass.gim.JsonReader;
 
 public class MainActivity extends AppCompatActivity {
-    private User loginUser = new User();
-    //public static final String LOGIN_USER = "user";
+    private final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
     private EditText gameNameEditText;
     private Button addGameButton;
     private static AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
@@ -34,6 +43,8 @@ public class MainActivity extends AppCompatActivity {
     EditText editTextTextPassword;
     View loginButton; // Use View since it's a <View> in your XML
     View createAccountButton; // Use View since it's a <View> in your XML
+
+ //   private static final String API_KEY = "d9b5cb4221474bfe8ee713cdcda94b97";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -114,6 +125,9 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
+        this.deleteDatabase("games_database");
+
+
         // Initialize the EditText and Button by finding their IDs in the layout
         // gameNameEditText = findViewById(R.id.gameNameEditText);
         // addGameButton = findViewById(R.id.gameAddButton);
@@ -133,37 +147,95 @@ public class MainActivity extends AppCompatActivity {
         // Get the GameDao instance
         gameDao = gameDatabase.gameDao();
 
-
-
-
         ArrayList<Video> games;
-
-        // save the game to the database
-        String file = "";
-
-        file = JsonReader.readJsonFromAssets(this, "switch_games.json");
-
-        games = JsonParser.parseGameData(file);
-
-        processGameDataFromAsset(games);
+        String file;
 
         file = JsonReader.readJsonFromAssets(this, "ps5_games.json");
 
-        games = JsonParser.parseGameData(file);
+        games = JsonParser.parseGameData(file, "ps5_games");
 
-        processGameDataFromAsset(games);
+        call(games);
 
         file = JsonReader.readJsonFromAssets(this, "xbox_series_games.json");
 
-        games = JsonParser.parseGameData(file);
+        games = JsonParser.parseGameData(file, "xbox_series_games");
 
-        processGameDataFromAsset(games);
+        call(games);
+
+
+        // save the game to the database
+        file = JsonReader.readJsonFromAssets(this, "switch_games.json");
+
+        games = JsonParser.parseGameData(file, "switch_games");
+
 
 
 
 
     }
 
+    public void call1() {
+        databaseExecutor.execute(() -> {
+            try {
+                // 1. Read the API key from the JSON file
+                String apiKey = "d9b5cb4221474bfe8ee713cdcda94b97";
+                if (apiKey == null || apiKey.isEmpty()) {
+                    Log.e("API_KEY_ERROR", "API key is null or empty.  Check JsonParser and switch_games.json.");
+                    return; // IMPORTANT: Exit if the API key is invalid
+                }
+
+                // 2. Use the API key to construct the URL and make the API call
+                String apiUrl = "https://api.rawg.io/api/games?key="+ apiKey+"&search=Grand%20Theft%20Auto";
+                URL url = new URL(apiUrl);
+                HttpURLConnection connection = (HttpURLConnection) url.openConnection();
+
+                try {
+                    connection.setRequestMethod("GET");
+                    int responseCode = connection.getResponseCode();
+                    Log.d("HTTP_REQUEST", "URL: " + apiUrl); // Log the URL
+                    Log.d("HTTP_RESPONSE", "Response Code: " + responseCode);
+
+                    if (responseCode == HttpURLConnection.HTTP_OK) {
+                        StringBuilder response = new StringBuilder();
+                        try (BufferedReader reader = new BufferedReader(
+                                new InputStreamReader(connection.getInputStream()))) {
+                            String line;
+                            while ((line = reader.readLine()) != null) {
+                                response.append(line);
+                            }
+                        }
+                        Log.d("API_RESPONSE", "Full API Response:\n" + response.toString()); // Label the log
+                        // Parse the JSON response here...
+                    } else {
+                        Log.e("HTTP_ERROR", "Request failed with code: " + responseCode); // Use Log.e for errors
+                        // Consider reading the error stream from the connection to get more details
+                        try (BufferedReader errorReader = new BufferedReader(new InputStreamReader(connection.getErrorStream()))) {
+                            String errorLine;
+                            StringBuilder errorResponse = new StringBuilder();
+                            if(connection.getErrorStream() != null){
+                                while ((errorLine = errorReader.readLine()) != null) {
+                                    errorResponse.append(errorLine);
+                                }
+                                Log.e("HTTP_ERROR", "Error Response from Server:\n" + errorResponse.toString());
+                            }
+
+                        } catch(IOException e){
+                            Log.e("HTTP_ERROR", "Error reading error stream", e);
+                        }
+                    }
+                } finally {
+                    connection.disconnect();
+                }
+
+            } catch (IOException e) {
+                // Handle file reading or network errors
+                e.printStackTrace();
+                Log.e("IO_ERROR", "Error reading JSON file or making HTTP request: " + e.getMessage(), e); // Use Log.e
+            } catch (Exception e) {
+                Log.e("UNEXPECTED_ERROR", "An unexpected error occurred: " + e.getMessage(), e);
+            }
+        });
+    }
 
     public void processGameDataFromAsset(ArrayList<Video> games) {
         databaseExecutor.execute(() -> {
@@ -175,9 +247,6 @@ public class MainActivity extends AppCompatActivity {
                 if (existingGame == null) {
                     // If no game with the same SKU exists, add it for insertion
                     gamesToInsert.add(newGame);
-                } else {
-                    // Optionally, log or handle the duplicate game
-                    Log.d("MainActivity", "Duplicate game found (SKU: " + newGame.getSku() + "): " + newGame.getName());
                 }
             }
 
@@ -192,18 +261,9 @@ public class MainActivity extends AppCompatActivity {
                 });
             }
         });
-
-        Button lButton = (Button) findViewById(R.id.view3);
-        lButton.setOnClickListener(buttonListener);
-        addGameButton.setOnClickListener(buttonListener);
     }
 
 
-    public static CustomerDatabase getCustomerDatabase() {
-        return customerDatabase;
-    }
-
-    public static AppDatabase getGameDatabase(){ return gameDatabase;}
 
 
 }
