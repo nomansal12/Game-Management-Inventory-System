@@ -47,6 +47,11 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_signup);
+
+
+        this.deleteDatabase("app_database");
 
         appDatabase = AppDatabase.getDatabase(this);
         videoDao = appDatabase.videoDao();
@@ -197,6 +202,8 @@ public class MainActivity extends AppCompatActivity {
                 Log.e("UNEXPECTED_ERROR", "An unexpected error occurred: " + e.getMessage(), e);
             }
         });
+
+        Button lButton = (Button) findViewById(R.id.view3);
     }
 
     public void processGameDataFromAsset(ArrayList<Video> games) {
@@ -209,11 +216,56 @@ public class MainActivity extends AppCompatActivity {
 
                 Video existingGame = videoDao.getVideoGameBySku(newGame.getSku());
 
-                if (existingGame == null) {
-                    // If no game with the same SKU exists, add it for insertion
-                    gamesToInsert.add(newGame);
-                }
-            }
+        // Execute the database insertion in a background thread
+    }
+
+    private void insertGameIntoDatabase() {
+        // Create a new Game object
+        //the Game constructor was never defined, so im hardcoding it here
+       // Game game = new Game(1,"GAME001",name,"Game Co",50.00,"This is a test",null,10,"RPG","Teen","No","Medium","40 hours");
+
+
+        // Create a new Game object
+        Game game = new Game();
+
+
+        // game.setSku("GAME001");
+        //game.setGameId(123);
+        // game.setName(name);
+        // game.setGenre("RPG");
+        // game.setAgeRating("Teen");
+        // game.setMultiplayer("No");
+        //  game.setDifficulty("Medium");
+        // game.setAveragePlayLength("40 hours");
+
+        // Get the GameDao instance
+        gameDao = gameDatabase.gameDao();
+
+        // Insert the game on a background thread
+        new Thread(() -> {
+            // adds the game object to the database
+            // Optionally, update the UI on the main thread after successful insertion
+            runOnUiThread(() -> {
+                Toast.makeText(MainActivity.this, "Game added successfully", Toast.LENGTH_SHORT).show();
+                //  gameNameEditText.setText(name);
+            });
+        }).start();
+
+        // clear the game that the user typed
+        gameNameEditText.setText("");
+    }
+
+    private View.OnClickListener buttonListener = new View.OnClickListener() {
+        public void onClick(View v) {
+            int loginID = R.id.view3;
+            int buttonID = v.getId();
+            // do something when the button is clicked
+            // Yes we will handle click here but which button clicked??? We don't know
+            if (buttonID == loginID) {
+                EditText username = (EditText) findViewById(R.id.editTextText);
+                EditText password = (EditText) findViewById(R.id.editTextTextPassword);
+                String login1 = username.getText().toString();
+                String login2 = password.getText().toString();
 
             if (!gamesToInsert.isEmpty()) {
                 for(Video newGame : games) {
