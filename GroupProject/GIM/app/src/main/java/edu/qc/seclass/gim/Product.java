@@ -2,6 +2,7 @@ package edu.qc.seclass.gim;
 
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity(tableName = "products")
@@ -32,6 +33,7 @@ public class Product {
     private int stock;
 
     // Default constructor (required by Room)
+    @Ignore
     public Product() {
     }
 

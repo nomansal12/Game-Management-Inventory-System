@@ -6,7 +6,7 @@ public class Board extends Game {
     private String skillset;
 
     public Board(int id, String sku, String name, String brand, Double price, String description, String image, int stock, String genre, String age_rating, String multiplayer, String difficulty, String average_play_length, String mechanics, String subdomain, String skillset) {
-        super(id, sku, name, brand, price, description, image, stock, genre, age_rating, multiplayer, difficulty, average_play_length);
+        //super(id, sku, name, brand, price, description, image, stock, genre, age_rating, multiplayer, difficulty, average_play_length);
         this.mechanics = mechanics;
         this.subdomain = subdomain;
         this.skillset = skillset;

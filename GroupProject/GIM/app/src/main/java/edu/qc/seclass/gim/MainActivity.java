@@ -50,6 +50,9 @@ public class MainActivity extends AppCompatActivity {
         this.deleteDatabase("games_database");
 
 
+        this.deleteDatabase("games_database");
+
+
         // Initialize the EditText and Button by finding their IDs in the layout
         // Initialize the Room database (do this only once per application lifecycle)
         // "game_database" is the database name
@@ -152,8 +155,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        */
-
         Button lButton = (Button) findViewById(R.id.view3);
     }
 
@@ -214,6 +215,21 @@ public class MainActivity extends AppCompatActivity {
                 EditText password = (EditText) findViewById(R.id.editTextTextPassword);
                 String login1 = username.getText().toString();
                 String login2 = password.getText().toString();
+
+            if (!gamesToInsert.isEmpty()) {
+                gameDao.insertAll(gamesToInsert);
+                runOnUiThread(() -> {
+                    Toast.makeText(this, gamesToInsert.size() + " new games added successfully", Toast.LENGTH_SHORT).show();
+                });
+            } else {
+                runOnUiThread(() -> {
+                    Toast.makeText(this, "No new games to add (all were duplicates)", Toast.LENGTH_SHORT).show();
+                });
+            }
+        });
+    }
+            };;
+
 
             if (!gamesToInsert.isEmpty()) {
                 gameDao.insertAll(gamesToInsert);
