@@ -1,8 +1,5 @@
 package edu.qc.seclass.gim;
 
-
-import static edu.qc.seclass.gim.MainActivity.customerDatabase;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
@@ -19,27 +16,16 @@ public class CreateAccountPage extends AppCompatActivity {
     private EditText newUsernameEditText;
     private EditText newPasswordEditText;
     private Button createAccountButton;
-
-
-    private UserDao userDao;
-
+    private CustomerDao customerDao;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_create_account_page); //  Create activity_create_account_page.xml
-
-
-        //check if customerDatabase is null
-        if(MainActivity.getCustomerDatabase() == null){
-            Toast.makeText(CreateAccountPage.this, "Failed to retrieve database instance", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
         // Get the DAO from the database instance
-        userDao = MainActivity.getCustomerDatabase().userDao();
+        customerDao = MainActivity.appDatabase.customerDao();
 
+        setContentView(R.layout.activity_create_account_page); //  Create activity_create_account_page.xml
 
         // Initialize UI elements
 
@@ -58,7 +44,6 @@ public class CreateAccountPage extends AppCompatActivity {
                 Toast.makeText(CreateAccountPage.this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
             } else {
 
-
                 try {
                     // 1. Generate a random salt (as a Base64 encoded String)
                     String encodedSalt = PasswordSaltGenerator.generateSalt();
@@ -69,11 +54,10 @@ public class CreateAccountPage extends AppCompatActivity {
 
 
 
-                    User newCustomer = new User(newUsername,  encodedHashedPassword, encodedSalt);
+                    Customer newCustomer = new Customer(newUsername,  encodedHashedPassword, encodedSalt, 0.0);
 
-                    CustomerDatabase.databaseWriteExecutor.execute(() -> {  // Use the executor from MainActivity
-
-                                userDao.insert(newCustomer);
+                    MainActivity.executorService.execute(() -> {  // Use the executor from MainActivity
+                        customerDao.insert(newCustomer);
                     });
 
 

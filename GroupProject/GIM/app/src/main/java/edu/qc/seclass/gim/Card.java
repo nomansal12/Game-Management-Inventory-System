@@ -1,28 +1,39 @@
 package edu.qc.seclass.gim;
 
+import static androidx.room.ForeignKey.CASCADE;
+
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "CardGame")
 public class Card extends Game {
+
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "card_id")
+    private long cardId;
+
+    @ColumnInfo(name = "card_type")
     private String card_type;
+    
+    @ColumnInfo(name = "size")
     private String size;
 
-    public Card(int id, String sku, String name, String brand, Double price, String description, String image, int stock, String genre, String age_rating, String multiplayer, String difficulty, String average_play_length, String card_type, String size) {
-        //super(id, sku, name, brand, price, description, image, stock, genre, age_rating, multiplayer, difficulty, average_play_length);
+    public Card(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String card_type, String size) {
+        super(sku, name, brand, price, description, image, stock, genre, ageRating, multiplayer, difficulty, averagePlayLength);
         this.card_type = card_type;
         this.size = size;
     }
 
-    public String getSize() {
-        return size;
-    }
+    public long getCardId() { return this.cardId; }
 
-    public void setSize(String size) {
-        this.size = size;
-    }
+    public void setCardId(long cardId) { this.cardId = cardId; }
 
-    public String getCard_type() {
-        return card_type;
-    }
+    public String getCard_type() { return this.card_type; }
 
-    public void setCard_type(String card_type) {
-        this.card_type = card_type;
-    }
+    public void setCard_type(String card_type) { this.card_type = card_type; }
+
+    public String getSize() { return this.size; }
+
+    public void setSize(String size) { this.size = size; }
 }

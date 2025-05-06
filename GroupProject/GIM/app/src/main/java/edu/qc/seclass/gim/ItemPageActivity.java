@@ -14,7 +14,7 @@ public class ItemPageActivity extends AppCompatActivity {
 
     private Button addGameButton;
 
-    private GameDao gameDao;
+    private VideoDao videoDao;
     private AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
 
     @Override

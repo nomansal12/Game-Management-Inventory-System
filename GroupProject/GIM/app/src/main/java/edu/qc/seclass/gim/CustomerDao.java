@@ -11,20 +11,20 @@ import java.util.List;
 public interface CustomerDao {
 
     @Insert
-    void insert(User user);
+    void insert(Customer customer);
 
     @Insert
-    void insertAll(List<User> users);
+    void insertAll(List<Customer> customers);
 
-    @Query("SELECT * FROM User")
-    List<User> getAllUsers();
+    @Query("SELECT * FROM Customer")
+    List<Customer> getAllCustomers();
 
-    @Query("SELECT * FROM User WHERE user_id = :userId")
-    User getUserById(int userId);
+    @Query("SELECT * FROM Customer WHERE customer_id = :customerId")
+    Customer getCustomerById(int customerId);
 
-    @Query("SELECT * FROM User WHERE username = :username")
-    User getUserByUsername(String username);
+    @Query("SELECT * FROM Customer WHERE username = :username")
+    Customer getCustomerByUsername(String username);
 
     @Delete
-    void delete(User user);
+    void delete(Customer user);
 }

@@ -17,7 +17,6 @@ public class SearchResultActivity extends AppCompatActivity {
     private TextView resultTextView;
     private Button searchButton;
     private EditText searchEditText;
-    private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,8 +32,8 @@ public class SearchResultActivity extends AppCompatActivity {
             public void onClick(View v) {
                 String searchText = searchEditText.getText().toString().trim(); // Get the search text
 
-                databaseExecutor.execute(() -> {
-                    List<Video> searchResults = MainActivity.getGameDatabase().gameDao().getGamesContainingName(searchText);
+                MainActivity.executorService.execute(() -> {
+                    List<Video> searchResults = MainActivity.appDatabase.videoDao().getVideoGamesContainingName(searchText);
 
 
                     if (searchResults != null && !searchResults.isEmpty()) {

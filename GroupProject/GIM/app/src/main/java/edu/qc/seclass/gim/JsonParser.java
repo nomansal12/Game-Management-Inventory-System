@@ -3,6 +3,7 @@ package edu.qc.seclass.gim;
 import android.util.Log;
 import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -62,73 +63,29 @@ public class JsonParser {
                 if (rootObject.has(filename)) {
                     JSONArray gamesArray = rootObject.getJSONArray(filename);
                     for (int i = 0; i < gamesArray.length(); i++) {
-                        Video game = new Video();
                         JSONObject jsonGameObject = gamesArray.getJSONObject(i);
-
                         String name = jsonGameObject.getString("name");
-                        game.setName(name);
-
                         String genre = jsonGameObject.getString("genre");
-                        game.setGenre(genre);
-
                         String sku = jsonGameObject.getString("sku");
-                        game.setSku(sku);
-
                         String brand = jsonGameObject.getString("brand");
-                        game.setBrand(brand);
-
                         double price = jsonGameObject.getDouble("price");
-                        game.setPrice(price);
-
                         String description = jsonGameObject.getString("description");
-                        game.setDescription(description);
-
-
                         String image = jsonGameObject.getString("image");
-                        game.setImage(image);
-
                         int stock = jsonGameObject.getInt("stock");
-                        game.setStock(stock);
-
                         String ageRating = jsonGameObject.getString("ageRating");
-                        game.setAgeRating(ageRating);
-
                         String multiplayer = jsonGameObject.getString("multiplayer");
-                        game.setMultiplayer(multiplayer);
-
                         String difficulty = jsonGameObject.getString("difficulty");
-                        game.setDifficulty(difficulty);
-
                         String averagePlayLength = jsonGameObject.getString("averagePlayLength");
-                        game.setAveragePlayLength(averagePlayLength);
-
                         String format = jsonGameObject.getString("format");
-                        game.setFormat(format);
-
                         String platform = jsonGameObject.getString("platform");
-                        game.setPlatform(platform);
-
                         String multiplayer_type = jsonGameObject.getString("multiplayer_type");
-                        game.setMultiplayer_type(multiplayer_type);
-
                         String esrb_rating = jsonGameObject.getString("esrb_rating");
-                        game.setEsrb_rating(esrb_rating);
-
                         String publisher = jsonGameObject.getString("publisher");
-                        game.setPublisher(publisher);
-
                         String developer = jsonGameObject.getString("developer");
-                        game.setDeveloper(developer);
-
                         String condition = jsonGameObject.getString("condition");
-                        game.setCondition(condition);
-
                         String edition = jsonGameObject.getString("edition");
-                        game.setEdition(edition);
-
-
-
-
+                        Video game = new Video(sku, name, brand, price, description, image, stock, genre, ageRating, multiplayer,
+                                difficulty, averagePlayLength, format, platform, multiplayer_type, esrb_rating, publisher, developer, condition, edition);
 
                         list.add(game);
                     }

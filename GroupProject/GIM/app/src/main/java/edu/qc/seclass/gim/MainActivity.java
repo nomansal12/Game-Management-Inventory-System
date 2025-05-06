@@ -2,6 +2,7 @@ package edu.qc.seclass.gim;
 
 import static edu.qc.seclass.gim.JsonParser.readApiKeyFromJson;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -11,8 +12,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.room.Room;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -29,35 +30,46 @@ import java.util.concurrent.Executors;
 import edu.qc.seclass.gim.JsonReader;
 
 public class MainActivity extends AppCompatActivity {
-    private final Handler mainThreadHandler = new Handler(Looper.getMainLooper());
+    public static AppDatabase appDatabase; // Assuming your database class is named AppDatabase
+    public static ExecutorService executorService = Executors.newFixedThreadPool(4);
+    public static Handler mainThreadHandler = new Handler(Looper.getMainLooper());
     private EditText gameNameEditText;
+    private EditText editTextTextPassword;
+    private View loginButton; // Use View since it's a <View> in your XML
+    private View createAccountButton; // Use View since it's a <View> in your XML
     private Button addGameButton;
-    private static AppDatabase gameDatabase; // Assuming your database class is named AppDatabase
-
-    public static CustomerDatabase customerDatabase;
-
-    private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
-    private GameDao gameDao;
-
-    EditText editNameText;
-    EditText editTextTextPassword;
-    View loginButton; // Use View since it's a <View> in your XML
-    View createAccountButton; // Use View since it's a <View> in your XML
+    private VideoDao videoDao;
+    private CustomerDao customerDao;
 
  //   private static final String API_KEY = "d9b5cb4221474bfe8ee713cdcda94b97";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // EdgeToEdge.enable(this);
+        EdgeToEdge.enable(this);
+
+        appDatabase = AppDatabase.getDatabase(this);
+        videoDao = appDatabase.videoDao();
+        customerDao = appDatabase.customerDao();
+
+
+        ArrayList<Video> games;
+        String file;
+        file = JsonReader.readJsonFromAssets(this, "ps5_games.json");
+        games = JsonParser.parseGameData(file, "ps5_games");
+        file = JsonReader.readJsonFromAssets(this, "xbox_series_games.json");
+        games = JsonParser.parseGameData(file, "xbox_series_games");
+        // save the game to the database
+        file = JsonReader.readJsonFromAssets(this, "switch_games.json");
+        games = JsonParser.parseGameData(file, "switch_games");
+
+        processGameDataFromAsset(games);
+
         setContentView(R.layout.activity_main);
-        editNameText = findViewById(R.id.editNameText);
+        EditText editNameText = findViewById(R.id.editNameText);
         editTextTextPassword = findViewById(R.id.editTextTextPassword);
         loginButton = findViewById(R.id.loginButton);
-
         createAccountButton = findViewById(R.id.createAccountButton);
-
-
 
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -70,11 +82,11 @@ public class MainActivity extends AppCompatActivity {
                     return; // Important: Exit the listener if fields are empty
                 }
 
-                databaseExecutor.execute(new Runnable() {  // Use the ExecutorService
+                executorService.execute(new Runnable() {  // Use the ExecutorService
                     @Override
                     public void run() {
-                        UserDao userDao = getCustomerDatabase().userDao(); // Get DAO on background thread
-                        User user = userDao.getUserByUsername(username); //Corrected to User
+
+                        Customer user = customerDao.getCustomerByUsername(username); //Corrected to User
 
                         if (user != null) {
                             // User found, now verify password
@@ -116,66 +128,16 @@ public class MainActivity extends AppCompatActivity {
         createAccountButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
                 // Create an Intent to start ActivityItemPage
                 Intent intent = new Intent(MainActivity.this, CreateAccountPage.class); // Corrected class name
                 startActivity(intent); // Start the new activity
-
             }
         });
-
-
-        this.deleteDatabase("games_database");
-
-
-        // Initialize the EditText and Button by finding their IDs in the layout
-        // gameNameEditText = findViewById(R.id.gameNameEditText);
-        // addGameButton = findViewById(R.id.gameAddButton);
-
-        // Initialize the Room database (do this only once per application lifecycle)
-        // "game_database" is the database name
-        gameDatabase = Room.databaseBuilder(getApplicationContext(), AppDatabase.class, "games_database")
-                .fallbackToDestructiveMigration().build();
-
-        customerDatabase = Room.databaseBuilder(getApplicationContext(), CustomerDatabase.class, "customer_database")
-                .fallbackToDestructiveMigration().build();
-
-
-
-
-
-        // Get the GameDao instance
-        gameDao = gameDatabase.gameDao();
-
-        ArrayList<Video> games;
-        String file;
-
-        file = JsonReader.readJsonFromAssets(this, "ps5_games.json");
-
-        games = JsonParser.parseGameData(file, "ps5_games");
-
-        call(games);
-
-        file = JsonReader.readJsonFromAssets(this, "xbox_series_games.json");
-
-        games = JsonParser.parseGameData(file, "xbox_series_games");
-
-        call(games);
-
-
-        // save the game to the database
-        file = JsonReader.readJsonFromAssets(this, "switch_games.json");
-
-        games = JsonParser.parseGameData(file, "switch_games");
-
-
-
-
-
     }
 
-    public void call1() {
-        databaseExecutor.execute(() -> {
+
+    public void api_call() {
+        executorService.execute(() -> {
             try {
                 // 1. Read the API key from the JSON file
                 String apiKey = "d9b5cb4221474bfe8ee713cdcda94b97";
@@ -238,11 +200,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void processGameDataFromAsset(ArrayList<Video> games) {
-        databaseExecutor.execute(() -> {
+        executorService.execute(() -> {
             List<Video> gamesToInsert = new ArrayList<>();
             for (Video newGame : games) {
+
+                gamesToInsert.add(newGame);
                 // Check if a game with the same SKU already exists
-                Video existingGame = (Video) gameDao.getGameBySku(newGame.getSku());
+
+                Video existingGame = videoDao.getVideoGameBySku(newGame.getSku());
 
                 if (existingGame == null) {
                     // If no game with the same SKU exists, add it for insertion
@@ -251,7 +216,9 @@ public class MainActivity extends AppCompatActivity {
             }
 
             if (!gamesToInsert.isEmpty()) {
-                gameDao.insertAll(gamesToInsert);
+                for(Video newGame : games) {
+                    videoDao.insert(newGame);
+                }
                 runOnUiThread(() -> {
                     Toast.makeText(this, gamesToInsert.size() + " new games added successfully", Toast.LENGTH_SHORT).show();
                 });
@@ -262,8 +229,4 @@ public class MainActivity extends AppCompatActivity {
             }
         });
     }
-
-
-
-
 }

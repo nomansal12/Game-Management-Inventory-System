@@ -1,38 +1,45 @@
 package edu.qc.seclass.gim;
 
+import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "BoardGame")
 public class Board extends Game {
+
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "board_id")
+    private long boardId;
+
+    @ColumnInfo(name = "mechanics")
     private String mechanics;
+
+    @ColumnInfo(name = "subdomain")
     private String subdomain;
+
+    @ColumnInfo(name = "skillset")
     private String skillset;
 
-    public Board(int id, String sku, String name, String brand, Double price, String description, String image, int stock, String genre, String age_rating, String multiplayer, String difficulty, String average_play_length, String mechanics, String subdomain, String skillset) {
-        //super(id, sku, name, brand, price, description, image, stock, genre, age_rating, multiplayer, difficulty, average_play_length);
+    public Board(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String mechanics, String subdomain, String skillset) {
+        super(sku, name, brand, price, description, image, stock, genre, ageRating, multiplayer, difficulty, averagePlayLength);
         this.mechanics = mechanics;
         this.subdomain = subdomain;
         this.skillset = skillset;
     }
 
-    public String getMechanics() {
-        return mechanics;
-    }
+    public long getBoardId() { return this.boardId; }
 
-    public void setMechanics(String mechanics) {
-        this.mechanics = mechanics;
-    }
+    public void setBoardId(long boardId) { this.boardId = boardId; }
 
-    public String getSubdomain() {
-        return subdomain;
-    }
+    public String getMechanics() { return this.mechanics; }
 
-    public void setSubdomain(String subdomain) {
-        this.subdomain = subdomain;
-    }
+    public void setMechanics(String mechanics) { this.mechanics = mechanics; }
 
-    public String getSkillset() {
-        return skillset;
-    }
+    public String getSubdomain() { return this.subdomain; }
 
-    public void setSkillset(String skillset) {
-        this.skillset = skillset;
-    }
+    public void setSubdomain(String subdomain) { this.subdomain = subdomain; }
+
+    public String getSkillset() { return this.skillset; }
+
+    public void setSkillset(String skillset) { this.skillset = skillset; }
 }
