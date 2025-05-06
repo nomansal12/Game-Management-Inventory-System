@@ -8,7 +8,7 @@ import androidx.room.Query;
 import java.util.List;
 
 @Dao
-public interface UserDao {
+public interface CustomerDao {
 
     @Insert
     void insert(User user);
@@ -19,7 +19,7 @@ public interface UserDao {
     @Query("SELECT * FROM User")
     List<User> getAllUsers();
 
-    @Query("SELECT * FROM User WHERE id = :userId")
+    @Query("SELECT * FROM User WHERE user_id = :userId")
     User getUserById(int userId);
 
     @Query("SELECT * FROM User WHERE username = :username")
@@ -27,6 +27,4 @@ public interface UserDao {
 
     @Delete
     void delete(User user);
-
-
 }
