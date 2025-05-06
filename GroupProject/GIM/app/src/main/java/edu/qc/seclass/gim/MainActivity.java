@@ -41,17 +41,17 @@ public class MainActivity extends AppCompatActivity {
     private VideoDao videoDao;
     private CustomerDao customerDao;
 
- //   private static final String API_KEY = "d9b5cb4221474bfe8ee713cdcda94b97";
+    //   private static final String API_KEY = "d9b5cb4221474bfe8ee713cdcda94b97";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        this.deleteDatabase("app-database");
+
         setContentView(R.layout.activity_main);
         setContentView(R.layout.activity_signup);
 
-
-        this.deleteDatabase("app_database");
 
         appDatabase = AppDatabase.getDatabase(this);
         videoDao = appDatabase.videoDao();
@@ -71,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
         processGameDataFromAsset(games);
 
         setContentView(R.layout.activity_main);
-        EditText editNameText = findViewById(R.id.editNameText);
+        EditText editNameText = findViewById(R.id.editTextText);
         editTextTextPassword = findViewById(R.id.editTextTextPassword);
         loginButton = findViewById(R.id.loginButton);
         createAccountButton = findViewById(R.id.createAccountButton);
@@ -152,7 +152,7 @@ public class MainActivity extends AppCompatActivity {
                 }
 
                 // 2. Use the API key to construct the URL and make the API call
-                String apiUrl = "https://api.rawg.io/api/games?key="+ apiKey+"&search=Grand%20Theft%20Auto";
+                String apiUrl = "https://api.rawg.io/api/games?key=" + apiKey + "&search=Grand%20Theft%20Auto";
                 URL url = new URL(apiUrl);
                 HttpURLConnection connection = (HttpURLConnection) url.openConnection();
 
@@ -179,14 +179,14 @@ public class MainActivity extends AppCompatActivity {
                         try (BufferedReader errorReader = new BufferedReader(new InputStreamReader(connection.getErrorStream()))) {
                             String errorLine;
                             StringBuilder errorResponse = new StringBuilder();
-                            if(connection.getErrorStream() != null){
+                            if (connection.getErrorStream() != null) {
                                 while ((errorLine = errorReader.readLine()) != null) {
                                     errorResponse.append(errorLine);
                                 }
                                 Log.e("HTTP_ERROR", "Error Response from Server:\n" + errorResponse.toString());
                             }
 
-                        } catch(IOException e){
+                        } catch (IOException e) {
                             Log.e("HTTP_ERROR", "Error reading error stream", e);
                         }
                     }
@@ -208,77 +208,17 @@ public class MainActivity extends AppCompatActivity {
 
     public void processGameDataFromAsset(ArrayList<Video> games) {
         executorService.execute(() -> {
-            List<Video> gamesToInsert = new ArrayList<>();
-            for (Video newGame : games) {
+                    List<Video> gamesToInsert = new ArrayList<>();
+                    for (Video newGame : games) {
 
-                gamesToInsert.add(newGame);
-                // Check if a game with the same SKU already exists
+                        gamesToInsert.add(newGame);
+                        // Check if a game with the same SKU already exists
 
-                Video existingGame = videoDao.getVideoGameBySku(newGame.getSku());
+                        Video existingGame = videoDao.getVideoGameBySku(newGame.getSku());
 
-        // Execute the database insertion in a background thread
-    }
-
-    private void insertGameIntoDatabase() {
-        // Create a new Game object
-        //the Game constructor was never defined, so im hardcoding it here
-       // Game game = new Game(1,"GAME001",name,"Game Co",50.00,"This is a test",null,10,"RPG","Teen","No","Medium","40 hours");
-
-
-        // Create a new Game object
-        Game game = new Game();
-
-
-        // game.setSku("GAME001");
-        //game.setGameId(123);
-        // game.setName(name);
-        // game.setGenre("RPG");
-        // game.setAgeRating("Teen");
-        // game.setMultiplayer("No");
-        //  game.setDifficulty("Medium");
-        // game.setAveragePlayLength("40 hours");
-
-        // Get the GameDao instance
-        gameDao = gameDatabase.gameDao();
-
-        // Insert the game on a background thread
-        new Thread(() -> {
-            // adds the game object to the database
-            // Optionally, update the UI on the main thread after successful insertion
-            runOnUiThread(() -> {
-                Toast.makeText(MainActivity.this, "Game added successfully", Toast.LENGTH_SHORT).show();
-                //  gameNameEditText.setText(name);
-            });
-        }).start();
-
-        // clear the game that the user typed
-        gameNameEditText.setText("");
-    }
-
-    private View.OnClickListener buttonListener = new View.OnClickListener() {
-        public void onClick(View v) {
-            int loginID = R.id.view3;
-            int buttonID = v.getId();
-            // do something when the button is clicked
-            // Yes we will handle click here but which button clicked??? We don't know
-            if (buttonID == loginID) {
-                EditText username = (EditText) findViewById(R.id.editTextText);
-                EditText password = (EditText) findViewById(R.id.editTextTextPassword);
-                String login1 = username.getText().toString();
-                String login2 = password.getText().toString();
-
-            if (!gamesToInsert.isEmpty()) {
-                for(Video newGame : games) {
-                    videoDao.insert(newGame);
+                        // Execute the database insertion in a background thread
+                    }
                 }
-                runOnUiThread(() -> {
-                    Toast.makeText(this, gamesToInsert.size() + " new games added successfully", Toast.LENGTH_SHORT).show();
-                });
-            } else {
-                runOnUiThread(() -> {
-                    Toast.makeText(this, "No new games to add (all were duplicates)", Toast.LENGTH_SHORT).show();
-                });
-            }
-        });
+        );
     }
 }
