@@ -54,7 +54,7 @@ public class CreateAccountPage extends AppCompatActivity {
 
 
 
-                    Customer newCustomer = new Customer(newUsername,  encodedHashedPassword, encodedSalt, 0.0);
+                    Customer newCustomer = new Customer(newUsername,  encodedHashedPassword, encodedSalt);
 
                     MainActivity.executorService.execute(() -> {  // Use the executor from MainActivity
                         customerDao.insert(newCustomer);

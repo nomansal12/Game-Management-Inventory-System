@@ -15,24 +15,16 @@ public class Customer extends User {
     @ColumnInfo(name = "customer_id") // Explicitly name the column
     private int customerId;
 
-    @ColumnInfo(name = "balance") // Explicitly name the column
-    private Double balance;
-
     @Ignore
     private Game[] cart;
 
-    public Customer(String username, String hashedPassword, String salt, Double balance) {
+    public Customer(String username, String hashedPassword, String salt) {
         super(username, hashedPassword, salt);
-        this.balance = balance;
     }
 
     public int getCustomerId() { return this.customerId; }
 
     public void setCustomerId(int customerId) { this.customerId = customerId; }
-
-    public Double getBalance() { return this.balance; }
-
-    public void setBalance(Double balance) { this.balance = balance; }
 
     public Game[] getCart() { return this.cart; }
 

@@ -6,47 +6,45 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.security.NoSuchAlgorithmException;
+import java.util.Base64;
+
 public class UserUnitTest {
-    private User testUser1;
-    private User testUser2;
-/*
+    private User testUser;
+
     @Before
     public void setUp() {
-        testUser1 = new User("Test", "TestPassword");
-        testUser2 = new User();
+        try {
+            String encodedSalt = PasswordSaltGenerator.generateSalt();
+            byte[] hashedPasswordBytes = PasswordSaltGenerator.hashPasswordWithSalt(, encodedSalt);
+            String encodedHashedPassword = Base64.getEncoder().encodeToString(hashedPasswordBytes);
+            testUser = new User("theo", encodedHashedPassword, encodedSalt);
+        } catch (NoSuchAlgorithmException e) {
+            System.err.println("Error: SHA-256 algorithm not available.");
+            e.printStackTrace();
+        }
     }
 
     @After
     public void tearDown() {
-        testUser1 = null;
-        testUser2 = null;
+        testUser = null;
     }
 
-    /*
-    @Test
-    public void getId() {
-        assertTrue(testUser1.getId() >= 0);
-        assertTrue(testUser2.getId() >= 0);
-    }
 
     @Test
     public void getUsername() {
-        assertEquals("Test", testUser1.getUsername());
-        assertEquals("", testUser2.getUsername());
+        assertEquals("theo", testUser.getUsername());
     }
 
     @Test
     public void setUsername() {
-        testUser1.setUsername("Tom");
-        testUser2.setUsername("Jerry");
-        assertEquals("Tom", testUser1.getUsername());
-        assertEquals("Jerry", testUser2.getUsername());
+        testUser.setUsername("Tom");
+        assertEquals("Tom", testUser.getUsername());
     }
 
     @Test
-    public void getPassword() {
-        assertEquals("TestPassword", testUser1.getPassword());
-        assertEquals("", testUser2.getPassword());
+    public void getHashedPassword() {
+        assertEquals("XXhackerXX", testUser.getHashedPassword());
     }
 
     @Test
@@ -55,5 +53,5 @@ public class UserUnitTest {
         testUser2.setPassword("xx!ripXX32!");
         assertEquals("king0fDaH1ll", testUser1.getPassword());
         assertEquals("xx!ripXX32!", testUser2.getPassword());
-    }*/
+    }
 }
