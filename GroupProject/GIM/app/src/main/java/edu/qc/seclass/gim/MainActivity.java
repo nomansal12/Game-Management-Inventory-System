@@ -25,6 +25,8 @@ public class MainActivity extends AppCompatActivity {
 
     public static CustomerDatabase customerDatabase;
 
+    public static ShoppingCartDatabase shoppingCartDatabase;
+
     private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
     private GameDao gameDao;
 
@@ -124,7 +126,8 @@ public class MainActivity extends AppCompatActivity {
         customerDatabase = Room.databaseBuilder(getApplicationContext(), CustomerDatabase.class, "customer_database")
                 .fallbackToDestructiveMigration().build();
 
-
+        shoppingCartDatabase = Room.databaseBuilder(getApplicationContext(), ShoppingCartDatabase.class, "shopping_cart_database")
+                .fallbackToDestructiveMigration().build();
 
 
 
@@ -175,18 +178,18 @@ public class MainActivity extends AppCompatActivity {
                     gamesToInsert.add(newGame);
                 } else {
                     // Optionally, log or handle the duplicate game
-                    Log.d("MainActivity", "Duplicate game found (SKU: " + newGame.getSku() + "): " + newGame.getName());
+                    //Log.d("MainActivity", "Duplicate game found (SKU: " + newGame.getSku() + "): " + newGame.getName());
                 }
             }
 
             if (!gamesToInsert.isEmpty()) {
                 gameDao.insertAll(gamesToInsert);
                 runOnUiThread(() -> {
-                    Toast.makeText(this, gamesToInsert.size() + " new games added successfully", Toast.LENGTH_SHORT).show();
+                   // Toast.makeText(this, gamesToInsert.size() + " new games added successfully", Toast.LENGTH_SHORT).show();
                 });
             } else {
                 runOnUiThread(() -> {
-                    Toast.makeText(this, "No new games to add (all were duplicates)", Toast.LENGTH_SHORT).show();
+              //      Toast.makeText(this, "No new games to add (all were duplicates)", Toast.LENGTH_SHORT).show();
                 });
             }
         });
@@ -198,6 +201,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public static AppDatabase getGameDatabase(){ return gameDatabase;}
+
+    public static ShoppingCartDatabase getShoppingCartDatabase() { return shoppingCartDatabase; }
 
 
 }

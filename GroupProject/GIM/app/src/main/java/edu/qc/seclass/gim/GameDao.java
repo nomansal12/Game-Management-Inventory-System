@@ -30,6 +30,8 @@ public interface GameDao {
     @Query("SELECT * FROM Video WHERE sku = :sku")
     Video getGameBySku(String sku);
 
+    @Query("SELECT * FROM Video WHERE videoid = :id")
+    Video getGameById(long id);
     @Query("SELECT * FROM Video WHERE name LIKE :name")
     List<Video> getGamesByName(String name);
 

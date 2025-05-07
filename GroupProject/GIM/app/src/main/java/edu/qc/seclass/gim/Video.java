@@ -36,7 +36,7 @@ public class Video extends Game {
 
     public Video(String platform, String multiplayer_type, String esrb_rating, String publisher, String developer, String condition, String edition)
     {
-       //super(sku, name,  brand, price, description,  image, stock,  genre, ageRating,  multiplayer,  difficulty, averagePlayLength) {
+        //super(sku, name,  brand, price, description,  image, stock,  genre, ageRating,  multiplayer,  difficulty, averagePlayLength) {
 
         this.format = format;
         this.platform = platform;
@@ -55,8 +55,6 @@ public class Video extends Game {
     public void setFormat(String format) {
 
         this.format = format;
-
-
     }
 
     public String getPlatform() {
@@ -115,9 +113,8 @@ public class Video extends Game {
         this.edition = edition;
     }
 
-    public long getVideoid() {
+    public long getVideoid() { // Corrected getter name
         return videoid;
-
     }
 
     public void setVideoid(long videoid) {

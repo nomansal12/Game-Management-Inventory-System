@@ -30,6 +30,7 @@
             android:name=".LoginSuccessful"
             android:label="Login Success" />
         <activity android:name=".ItemPageActivity" />
+        <activity android:name=".GameDetailActivity" />
         <activity android:name=".SearchResultActivity" />
 
     </application>
