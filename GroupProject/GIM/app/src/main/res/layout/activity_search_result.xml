@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    tools:context=".MainActivity">
+    tools:context=".SearchResultActivity">
 
     <EditText
         android:id="@+id/searchEditText"
@@ -20,12 +20,26 @@
         android:layout_height="wrap_content"
         android:text="Search" />
 
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/searchResultsRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1" />
+
     <TextView
         android:id="@+id/resultTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:text="Search Results Here" />
+
+    <TextView
+        android:id="@+id/noResultsTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text=""
-        android:textSize="18sp" />
+        android:text="No games found."
+        android:textSize="18sp"
+        android:visibility="gone" />
 
 </LinearLayout>

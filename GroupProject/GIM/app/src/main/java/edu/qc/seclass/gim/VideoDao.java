@@ -26,6 +26,9 @@ public interface VideoDao {
     @Query("SELECT * FROM VideoGame")
     List<Video> getAllVideoGames();
 
+    @Query("SELECT * FROM VideoGame WHERE video_id = :id")
+    Video getGameById(long id);
+
     @Query("SELECT * FROM VideoGame WHERE name LIKE '%' || :name || '%'")
     List<Video> getVideoGamesContainingName(String name);
 

@@ -2,6 +2,7 @@ package edu.qc.seclass.gim;
 
 import static edu.qc.seclass.gim.JsonParser.readApiKeyFromJson;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -43,14 +44,14 @@ public class MainActivity extends AppCompatActivity {
 
     //   private static final String API_KEY = "d9b5cb4221474bfe8ee713cdcda94b97";
 
+    @SuppressLint("WrongViewCast")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+       // EdgeToEdge.enable(this);
         this.deleteDatabase("app-database");
 
         setContentView(R.layout.activity_main);
-        setContentView(R.layout.activity_signup);
 
 
         appDatabase = AppDatabase.getDatabase(this);
@@ -61,20 +62,28 @@ public class MainActivity extends AppCompatActivity {
         ArrayList<Video> games;
         String file;
         file = JsonReader.readJsonFromAssets(this, "ps5_games.json");
+
         games = JsonParser.parseGameData(file, "ps5_games");
+
+        processGameDataFromAsset(games);
+
         file = JsonReader.readJsonFromAssets(this, "xbox_series_games.json");
         games = JsonParser.parseGameData(file, "xbox_series_games");
+
+        processGameDataFromAsset(games);
+
         // save the game to the database
         file = JsonReader.readJsonFromAssets(this, "switch_games.json");
         games = JsonParser.parseGameData(file, "switch_games");
 
         processGameDataFromAsset(games);
 
-        setContentView(R.layout.activity_main);
+
         EditText editNameText = findViewById(R.id.editTextText);
-        editTextTextPassword = findViewById(R.id.editTextTextPassword);
-        loginButton = findViewById(R.id.loginButton);
+        editTextTextPassword = findViewById(R.id.passwordText);
+        loginButton = findViewById(R.id.textView);
         createAccountButton = findViewById(R.id.createAccountButton);
+
 
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -87,11 +96,10 @@ public class MainActivity extends AppCompatActivity {
                     return; // Important: Exit the listener if fields are empty
                 }
 
-                executorService.execute(new Runnable() {  // Use the ExecutorService
+                MainActivity.executorService.execute(new Runnable() {  // Use the ExecutorService
                     @Override
                     public void run() {
-
-                        Customer user = customerDao.getCustomerByUsername(username); //Corrected to User
+                       User user = MainActivity.appDatabase.customerDao().getCustomerByUsername(username); // Get DAO on background thread
 
                         if (user != null) {
                             // User found, now verify password
@@ -127,7 +135,6 @@ public class MainActivity extends AppCompatActivity {
                 });
             }
         });
-
         // Set an OnClickListener to the button
 
         createAccountButton.setOnClickListener(new View.OnClickListener() {
@@ -207,18 +214,31 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void processGameDataFromAsset(ArrayList<Video> games) {
-        executorService.execute(() -> {
-                    List<Video> gamesToInsert = new ArrayList<>();
-                    for (Video newGame : games) {
+        MainActivity.executorService.execute(() -> {
+            List<Video> gamesToInsert = new ArrayList<>();
+            for (Video newGame : games) {
+                // Check if a game with the same SKU already exists
+                Video existingGame = videoDao.getVideoGameBySku(newGame.getSku());
 
-                        gamesToInsert.add(newGame);
-                        // Check if a game with the same SKU already exists
-
-                        Video existingGame = videoDao.getVideoGameBySku(newGame.getSku());
-
-                        // Execute the database insertion in a background thread
-                    }
+                if (existingGame == null) {
+                    // If no game with the same SKU exists, add it for insertion
+                    gamesToInsert.add(newGame);
+                } else {
+                    // Optionally, log or handle the duplicate game
+                    Log.d("MainActivity", "Duplicate game found (SKU: " + newGame.getSku() + "): " + newGame.getName());
                 }
-        );
+            }
+
+            if (!gamesToInsert.isEmpty()) {
+                videoDao.insertAll(gamesToInsert);
+                runOnUiThread(() -> {
+                    Toast.makeText(this, gamesToInsert.size() + " new games added successfully", Toast.LENGTH_SHORT).show();
+                });
+            } else {
+                runOnUiThread(() -> {
+                    Toast.makeText(this, "No new games to add (all were duplicates)", Toast.LENGTH_SHORT).show();
+                });
+            }
+        });
     }
 }
