@@ -43,7 +43,10 @@ public class GameDetailActivity extends AppCompatActivity {
             // Fetch the game details from the database using the ID
             databaseExecutor.execute(() -> {
                 // Use the gameId received from the Intent
-                Game game = MainActivity.getGameDatabase().gameDao().getGameById(gameId);
+               // Game game = MainActivity.getGameDatabase().gameDao().getGameById(gameId);
+
+                // Fetch the game details from the database using the ID
+                Video game = MainActivity.appDatabase.videoDao().getGameById(gameId);
 
                 // Update the UI on the main thread
                 runOnUiThread(() -> {

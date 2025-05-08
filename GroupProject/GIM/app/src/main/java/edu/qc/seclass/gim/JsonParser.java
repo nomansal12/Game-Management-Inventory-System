@@ -93,7 +93,7 @@ public class JsonParser {
             } catch (JSONException e) {
                 Log.e("JsonParser", "Error parsing JSON: " + e.getMessage());
                 e.printStackTrace();
-                return null; // Return null on a higher-level JSONException
+
             }
         }
         return list;

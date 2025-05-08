@@ -42,9 +42,9 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Log.d("VideoClick", "Video clicked: " + currentVideo.getName() + ", ID: " + currentVideo.getVideoid());
+                Log.d("VideoClick", "Video clicked: " + currentVideo.getName() + ", ID: " + currentVideo.getVideoId());
                 Intent intent = new Intent(v.getContext(), GameDetailActivity.class);
-                intent.putExtra("video", currentVideo.getVideoid());
+                intent.putExtra("video", currentVideo.getVideoId());
                 v.getContext().startActivity(intent);
 
             }
