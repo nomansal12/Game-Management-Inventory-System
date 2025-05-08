@@ -15,7 +15,7 @@ import java.util.concurrent.Executors;
         Board.class,
         Employee.class,
         Customer.class,
-    }, version = 4)
+    }, version = 1)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract VideoDao videoDao();
     public abstract CustomerDao customerDao();

@@ -23,43 +23,43 @@ public interface VideoDao {
     @Delete
     void delete(Video game);
 
-    @Query("SELECT * FROM VideoGame")
+    @Query("SELECT * FROM Video")
     List<Video> getAllVideoGames();
 
-    @Query("SELECT * FROM VideoGame WHERE video_id = :id")
+    @Query("SELECT * FROM Video WHERE video_id = :id")
     Video getGameById(long id);
 
-    @Query("SELECT * FROM VideoGame WHERE name LIKE '%' || :name || '%'")
+    @Query("SELECT * FROM Video WHERE name LIKE '%' || :name || '%'")
     List<Video> getVideoGamesContainingName(String name);
 
-    @Query("SELECT * FROM VideoGame WHERE sku = :sku")
+    @Query("SELECT * FROM Video WHERE sku = :sku")
     Video getVideoGameBySku(String sku);
 
-    @Query("SELECT * FROM VideoGame WHERE name LIKE :name")
+    @Query("SELECT * FROM Video WHERE name LIKE :name")
     List<Video> getVideoGamesByName(String name);
 
-    @Query("SELECT * FROM VideoGame WHERE genre = :genre")
+    @Query("SELECT * FROM Video WHERE genre = :genre")
     List<Video> getVideoGamesByGenre(String genre);
 
-    @Query("SELECT * FROM VideoGame WHERE age_rating = :ageRating")
+    @Query("SELECT * FROM Video WHERE age_rating = :ageRating")
     List<Video> getVideoGamesByAgeRating(String ageRating);
 
-    @Query("SELECT * FROM VideoGame WHERE multiplayer = :multiplayer")
+    @Query("SELECT * FROM Video WHERE multiplayer = :multiplayer")
     List<Video> getVideoGamesByMultiplayer(String multiplayer);
 
-    @Query("SELECT * FROM VideoGame WHERE difficulty = :difficulty")
+    @Query("SELECT * FROM Video WHERE difficulty = :difficulty")
     List<Video> getVideoGamesByDifficulty(String difficulty);
 
-    @Query("SELECT * FROM VideoGame WHERE average_Play_Length = :averagePlayLength")
+    @Query("SELECT * FROM Video WHERE average_Play_Length = :averagePlayLength")
     List<Video> getVideoGamesByAveragePlayLength(String averagePlayLength);
 
-    @Query("SELECT * FROM VideoGame ORDER BY name ASC")
+    @Query("SELECT * FROM Video ORDER BY name ASC")
     List<Video> getAllVideoGamesOrderedByName();
 
-    @Query("SELECT COUNT(*) FROM VideoGame")
+    @Query("SELECT COUNT(*) FROM Video")
     int getVideoGameCount();
 
     // If needed to add more
-     @Query("SELECT * FROM VideoGame WHERE genre = :genre AND age_rating = :ageRating")
+     @Query("SELECT * FROM Video WHERE genre = :genre AND age_rating = :ageRating")
      List<Video> findVideoGamesByGenreAndAgeRating(String genre, String ageRating);
 }

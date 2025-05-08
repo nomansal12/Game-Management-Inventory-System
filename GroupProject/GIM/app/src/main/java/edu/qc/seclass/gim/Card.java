@@ -6,7 +6,7 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "CardGame")
+@Entity
 public class Card extends Game {
 
     @PrimaryKey(autoGenerate = true)
@@ -14,14 +14,14 @@ public class Card extends Game {
     private long cardId;
 
     @ColumnInfo(name = "card_type")
-    private String card_type;
+    private String cardType;
     
     @ColumnInfo(name = "size")
     private String size;
 
-    public Card(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String card_type, String size) {
+    public Card(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String cardType, String size) {
         super(sku, name, brand, price, description, image, stock, genre, ageRating, multiplayer, difficulty, averagePlayLength);
-        this.card_type = card_type;
+        this.cardType = cardType;
         this.size = size;
     }
 
@@ -29,9 +29,9 @@ public class Card extends Game {
 
     public void setCardId(long cardId) { this.cardId = cardId; }
 
-    public String getCard_type() { return this.card_type; }
+    public String getCardType() { return this.cardType; }
 
-    public void setCard_type(String card_type) { this.card_type = card_type; }
+    public void setCardType(String card_type) { this.cardType = cardType; }
 
     public String getSize() { return this.size; }
 

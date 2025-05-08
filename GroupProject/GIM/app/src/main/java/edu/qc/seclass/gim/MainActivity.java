@@ -49,7 +49,6 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
        // EdgeToEdge.enable(this);
-        this.deleteDatabase("app-database");
 
         setContentView(R.layout.activity_main);
 

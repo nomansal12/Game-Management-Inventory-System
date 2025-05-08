@@ -4,7 +4,7 @@ import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "BoardGame")
+@Entity
 public class Board extends Game {
 
     @PrimaryKey(autoGenerate = true)

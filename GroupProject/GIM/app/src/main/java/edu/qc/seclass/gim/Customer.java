@@ -8,7 +8,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "Customer")
+@Entity
 public class Customer extends User {
 
     @PrimaryKey(autoGenerate = true)

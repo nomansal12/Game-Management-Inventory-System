@@ -8,7 +8,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "VideoGame")
+@Entity
 public class Video extends Game {
 
     @PrimaryKey(autoGenerate = true)
@@ -21,11 +21,11 @@ public class Video extends Game {
     @ColumnInfo(name = "platform")
     private String platform;
 
-    @ColumnInfo(name = "multiplayer_type")
-    private String multiplayer_type;
+    @ColumnInfo(name = "multiplayerType")
+    private String multiplayerType;
 
-    @ColumnInfo(name = "esrb_rating")
-    private String esrb_rating;
+    @ColumnInfo(name = "esrbRating")
+    private String esrbRating;
 
     @ColumnInfo(name = "publisher")
     private String publisher;
@@ -39,12 +39,12 @@ public class Video extends Game {
     @ColumnInfo(name = "edition")
     private String edition;
 
-    public Video(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String format, String platform, String multiplayer_type, String esrb_rating, String publisher, String developer, String condition, String edition) {
+    public Video(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String format, String platform, String multiplayerType, String esrbRating, String publisher, String developer, String condition, String edition) {
         super(sku, name, brand, price, description, image, stock, genre, ageRating, multiplayer, difficulty, averagePlayLength);
         this.format = format;
         this.platform = platform;
-        this.multiplayer_type = multiplayer_type;
-        this.esrb_rating = esrb_rating;
+        this.multiplayerType = multiplayerType;
+        this.esrbRating = esrbRating;
         this.publisher = publisher;
         this.developer = developer;
         this.condition = condition;
@@ -63,13 +63,13 @@ public class Video extends Game {
 
     public void setPlatform(String platform) { this.platform = platform; }
 
-    public String getMultiplayer_type() { return this.multiplayer_type; }
+    public String getMultiplayerType() { return this.multiplayerType; }
 
-    public void setMultiplayer_type(String multiplayer_type) { this.multiplayer_type = multiplayer_type; }
+    public void setMultiplayerType(String multiplayerType) { this.multiplayerType = multiplayerType; }
 
-    public String getEsrb_rating() { return this.esrb_rating; }
+    public String getEsrbRating() { return this.esrbRating; }
 
-    public void setEsrb_rating(String esrb_rating) { this.esrb_rating = esrb_rating; }
+    public void setEsrbRating(String esrbRating) { this.esrbRating = esrbRating; }
 
     public String getPublisher() { return this.publisher; }
 
