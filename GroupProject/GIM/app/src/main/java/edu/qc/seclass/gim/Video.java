@@ -35,7 +35,7 @@ public class Video extends Game {
 
     @ColumnInfo(name = "condition")
     private String condition;
-
+    
     @ColumnInfo(name = "edition")
     private String edition;
 
