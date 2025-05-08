@@ -1,43 +1,46 @@
 package edu.qc.seclass.gim;
 
+import static androidx.room.ForeignKey.CASCADE;
+
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
+import androidx.room.ForeignKey;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
-@Entity(tableName = "Video")
+@Entity(tableName = "VideoGame")
 public class Video extends Game {
+
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "video_id")
+    private long videoId;
 
     @ColumnInfo(name = "format")
     private String format;
 
-    @PrimaryKey(autoGenerate = true)
-    @ColumnInfo(name = "videoid")
-    private long videoid;
     @ColumnInfo(name = "platform")
     private String platform;
+
     @ColumnInfo(name = "multiplayer_type")
     private String multiplayer_type;
+
     @ColumnInfo(name = "esrb_rating")
     private String esrb_rating;
+
     @ColumnInfo(name = "publisher")
     private String publisher;
+
     @ColumnInfo(name = "developer")
     private String developer;
+
     @ColumnInfo(name = "condition")
     private String condition;
+
     @ColumnInfo(name = "edition")
     private String edition;
 
-    @Ignore
-    public Video() {
-        super();
-    }
-
-    public Video(String platform, String multiplayer_type, String esrb_rating, String publisher, String developer, String condition, String edition)
-    {
-        //super(sku, name,  brand, price, description,  image, stock,  genre, ageRating,  multiplayer,  difficulty, averagePlayLength) {
-
+    public Video(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String format, String platform, String multiplayer_type, String esrb_rating, String publisher, String developer, String condition, String edition) {
+        super(sku, name, brand, price, description, image, stock, genre, ageRating, multiplayer, difficulty, averagePlayLength);
         this.format = format;
         this.platform = platform;
         this.multiplayer_type = multiplayer_type;
@@ -48,76 +51,39 @@ public class Video extends Game {
         this.edition = edition;
     }
 
-    public String getFormat() {
-        return format;
-    }
+    public long getVideoId() { return this.videoId; }
 
-    public void setFormat(String format) {
+    public void setVideoId(long videoId) { this.videoId = videoId; }
 
-        this.format = format;
-    }
+    public String getFormat() { return this.format; }
 
-    public String getPlatform() {
-        return platform;
-    }
+    public void setFormat(String format) { this.format = format; }
 
-    public void setPlatform(String platform) {
-        this.platform = platform;
-    }
+    public String getPlatform() { return this.platform; }
 
-    public String getMultiplayer_type() {
-        return multiplayer_type;
-    }
+    public void setPlatform(String platform) { this.platform = platform; }
 
-    public void setMultiplayer_type(String multiplayer_type) {
-        this.multiplayer_type = multiplayer_type;
-    }
+    public String getMultiplayer_type() { return this.multiplayer_type; }
 
-    public String getEsrb_rating() {
-        return esrb_rating;
-    }
+    public void setMultiplayer_type(String multiplayer_type) { this.multiplayer_type = multiplayer_type; }
 
-    public void setEsrb_rating(String esrb_rating) {
-        this.esrb_rating = esrb_rating;
-    }
+    public String getEsrb_rating() { return this.esrb_rating; }
 
-    public String getPublisher() {
-        return publisher;
-    }
+    public void setEsrb_rating(String esrb_rating) { this.esrb_rating = esrb_rating; }
 
-    public void setPublisher(String publisher) {
-        this.publisher = publisher;
-    }
+    public String getPublisher() { return this.publisher; }
 
-    public String getDeveloper() {
-        return developer;
-    }
+    public void setPublisher(String publisher) { this.publisher = publisher; }
 
-    public void setDeveloper(String developer) {
-        this.developer = developer;
-    }
+    public String getDeveloper() { return this.developer; }
 
-    public String getCondition() {
-        return condition;
-    }
+    public void setDeveloper(String developer) { this.developer = developer; }
 
-    public void setCondition(String condition) {
-        this.condition = condition;
-    }
+    public String getCondition() { return this.condition; }
 
-    public String getEdition() {
-        return edition;
-    }
+    public void setCondition(String condition) { this.condition = condition; }
 
-    public void setEdition(String edition) {
-        this.edition = edition;
-    }
+    public String getEdition() { return this.edition; }
 
-    public long getVideoid() { // Corrected getter name
-        return videoid;
-    }
-
-    public void setVideoid(long videoid) {
-        this.videoid = videoid;
-    }
+    public void setEdition(String edition) { this.edition = edition; }
 }
