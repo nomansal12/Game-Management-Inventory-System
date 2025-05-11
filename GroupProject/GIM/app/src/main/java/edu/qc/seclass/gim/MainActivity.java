@@ -42,6 +42,8 @@ public class MainActivity extends AppCompatActivity {
     private VideoDao videoDao;
     private CustomerDao customerDao;
 
+    EditText editNameText;
+
     //   private static final String API_KEY = "d9b5cb4221474bfe8ee713cdcda94b97";
 
     @SuppressLint("WrongViewCast")
@@ -78,7 +80,7 @@ public class MainActivity extends AppCompatActivity {
         processGameDataFromAsset(games);
 
 
-        EditText editNameText = findViewById(R.id.editTextText);
+        editNameText = findViewById(R.id.editTextText);
         editTextTextPassword = findViewById(R.id.passwordText);
         loginButton = findViewById(R.id.textView);
         createAccountButton = findViewById(R.id.createAccountButton);
@@ -240,4 +242,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
     }
+
+
 }

@@ -32,6 +32,8 @@
         <activity android:name=".ItemPageActivity" />
         <activity android:name=".GameDetailActivity" />
         <activity android:name=".SearchResultActivity" />
+        <activity android:name=".ShoppingCartActivity" />
+
 
     </application>
 

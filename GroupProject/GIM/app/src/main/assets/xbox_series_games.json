@@ -110,28 +110,7 @@
       "condition": "New",
       "edition": "Standard"
     },
-    {
-      "sku": "XBSX-HALOINF-STD",
-      "name": "Halo Infinite",
-      "brand": "Xbox Game Studios",
-      "price": 59.99,
-      "description": "When all hope is lost and humanity's fate hangs in the balance, the Master Chief returns to confront the most ruthless foe he's ever faced.",
-      "image": "halo_infinite.jpg",
-      "stock": 70,
-      "genre": "First-Person Shooter",
-      "ageRating": "T",
-      "multiplayer": "Up to 24 Players (Online)",
-      "difficulty": "Variable",
-      "averagePlayLength": "15-25+ hours",
-      "format": "Physical",
-      "platform": "Xbox Series X",
-      "multiplayer_type": "Online Multiplayer",
-      "esrb_rating": "Teen",
-      "publisher": "Xbox Game Studios",
-      "developer": "343 Industries",
-      "condition": "New",
-      "edition": "Standard"
-    },
+
     {
       "sku": "XBSX-GEAR5-STD",
       "name": "Gears 5",

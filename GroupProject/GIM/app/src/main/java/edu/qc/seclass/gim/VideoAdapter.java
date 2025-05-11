@@ -20,6 +20,8 @@ public class VideoAdapter extends RecyclerView.Adapter<VideoAdapter.VideoViewHol
         this.videoList = videoList;
     }
 
+
+
     public void setVideoList(List<Video> videoList) {
         this.videoList = videoList;
         notifyDataSetChanged();

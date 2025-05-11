@@ -3,11 +3,16 @@ package edu.qc.seclass.gim;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
+import android.text.InputType;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -17,7 +22,14 @@ public class GameDetailActivity extends AppCompatActivity {
     private TextView gamePriceTextView;
     private TextView gameDescriptionTextView;
 
+    private Button decrementButton;
+    private Button incrementButton;
+    private EditText quantityEditText; // Changed to EditText
+    private int quantity = 1; // Start with 1, and enforce >= 1
+
     private Button addToCartButton;  // Declare the Add to Cart button
+
+    private Button backButton;
 
     private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
 
@@ -33,6 +45,50 @@ public class GameDetailActivity extends AppCompatActivity {
         gameDescriptionTextView = findViewById(R.id.gameDescriptionTextView);
         addToCartButton = findViewById(R.id.addToCartButton);  // Initialize the button
 
+
+        // Initialize the buttons and the EditText
+        decrementButton = findViewById(R.id.decrementButton);
+        incrementButton = findViewById(R.id.incrementButton);
+        quantityEditText = findViewById(R.id.quantityEditText); // Find the EditText
+        backButton = findViewById(R.id.backButton); // Initialize Button
+
+        //set the input type to only accept numbers.
+        quantityEditText.setInputType(InputType.TYPE_CLASS_NUMBER);
+
+
+        // Set the initial quantity in the EditText
+        quantityEditText.setText(String.valueOf(quantity));
+
+        // Set click listener for the increment button
+        incrementButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                quantity++;
+                quantityEditText.setText(String.valueOf(quantity));
+            }
+        });
+
+        // Set click listener for the decrement button
+        decrementButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                if (quantity > 1) { // Only decrement if quantity is greater than 1
+                    quantity--;
+                    quantityEditText.setText(String.valueOf(quantity));
+                }
+                // Optionally, you could display a message to the user that the quantity cannot be less than 1.
+            }
+        });
+
+        backButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(GameDetailActivity.this, SearchResultActivity.class);
+                startActivity(intent);
+
+            }
+
+        });
 
         // Get the game ID from the Intent. Ensure the key matches what you used in the sending activity.
         long gameId = getIntent().getLongExtra("video", -1);
@@ -82,6 +138,32 @@ public class GameDetailActivity extends AppCompatActivity {
 
     private void addToCart(long gameId) {
         databaseExecutor.execute(() -> {
+
+
+            CartItem cartItem = new CartItem(gameId, quantity);
+
+            // if this is the first unique video game , add it to the cart
+            if (MainActivity.appDatabase.cartItemDao().getCartItemByGameId(gameId) == null)
+            {
+                MainActivity.appDatabase.cartItemDao().insertCartItem(cartItem);
+            }
+            else{
+
+                // update quantity of existing cart item
+                CartItem ci = MainActivity.appDatabase.cartItemDao().getCartItemByGameId(gameId);
+                ci.setQuantity(ci.getQuantity() + quantity);
+                MainActivity.appDatabase.cartItemDao().updateCartItem(ci);
+
+            }
+
+
+            runOnUiThread(() -> {
+                Toast.makeText(GameDetailActivity.this, "Added to Cart", Toast.LENGTH_SHORT).show();
+            });
+
+            Intent intent = new Intent(this, SearchResultActivity.class); // Corrected class name
+            startActivity(intent); // Start the new activity
+
         });
     }
 }

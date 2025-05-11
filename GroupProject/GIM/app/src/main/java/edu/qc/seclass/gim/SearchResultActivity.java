@@ -5,12 +5,14 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.annotation.SuppressLint;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -25,6 +27,9 @@ public class SearchResultActivity extends AppCompatActivity {
     private TextView noResultsTextView;
     private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
 
+    private Button shoppingCartButton;
+
+
     @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,10 +43,27 @@ public class SearchResultActivity extends AppCompatActivity {
         noResultsTextView = findViewById(R.id.noResultsTextView);
         noResultsTextView.setVisibility(View.GONE);
 
+        shoppingCartButton = findViewById(R.id.shoppingCartButton); // Make sure you have this button in your layout
+
+
+        shoppingCartButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                // Create an Intent to start ActivityItemPage
+               Intent intent = new Intent(SearchResultActivity.this, ShoppingCartActivity.class); // Corrected class name
+              startActivity(intent); // Start the new activity
+            }
+        });
+
         searchButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 String searchText = searchEditText.getText().toString().trim();
+
+                if (searchText.isEmpty()) { // Check if the search text is empty
+                    Toast.makeText(SearchResultActivity.this, "Please type a game name", Toast.LENGTH_SHORT).show();
+                    return; // Exit the onClick method
+                }
 
                 // Clear previous results
                 if (videoAdapter != null) {

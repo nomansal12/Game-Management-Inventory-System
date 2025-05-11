@@ -308,28 +308,7 @@
       "condition": "New",
       "edition": "Standard"
     },
-    {
-      "sku": "NSW-POKEMON-LGP",
-      "name": "Pokémon: Let's Go, Pikachu!",
-      "brand": "Nintendo",
-      "price": 59.99,
-      "description": "A reimagining of the classic Pokémon Yellow version, with gameplay inspired by Pokémon GO.",
-      "image": "https://example.com/images/pokemon_lets_go_pikachu.jpg",
-      "stock": 52,
-      "genre": ["RPG"],
-      "ageRating": "E (Everyone)",
-      "multiplayer": "2 players (local co-op)",
-      "difficulty": "Easy",
-      "averagePlayLength": "20+ hours (main story)",
-      "format": "Physical Cartridge",
-      "platform": "Nintendo Switch",
-      "multiplayer_type": ["Local Co-op"],
-      "esrb_rating": "E",
-      "publisher": "Nintendo",
-      "developer": "Game Freak",
-      "condition": "New",
-      "edition": "Standard"
-    },
+
     {
       "sku": "NSW-POKEMON-BD",
       "name": "Pokémon Brilliant Diamond",
@@ -418,28 +397,7 @@
       "condition": "New",
       "edition": "Standard"
     },
-    {
-      "sku": "NSW-MK-ACES",
-      "name": "Mario Tennis Aces",
-      "brand": "Nintendo",
-      "price": 59.99,
-      "description": "A new entry in the Mario Tennis series with a focus on competitive gameplay and a story mode.",
-      "image": "https://example.com/images/mario_tennis_aces.jpg",
-      "stock": 35,
-      "genre": ["Sports"],
-      "ageRating": "E (Everyone)",
-      "multiplayer": "Up to 4 players (local and online)",
-      "difficulty": "Easy to Hard",
-      "averagePlayLength": "Varies",
-      "format": "Physical Cartridge",
-      "platform": "Nintendo Switch",
-      "multiplayer_type": ["Local Multiplayer", "Online Multiplayer"],
-      "esrb_rating": "E",
-      "publisher": "Nintendo",
-      "developer": "Camelot Software Planning",
-      "condition": "New",
-      "edition": "Standard"
-    },
+
     {
       "sku": "NSW-DK-TF",
       "name": "Donkey Kong Country: Tropical Freeze",
