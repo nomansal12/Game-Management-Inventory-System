@@ -1,11 +1,7 @@
 package edu.qc.seclass.gim;
 
-import static androidx.room.ForeignKey.CASCADE;
-
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
-import androidx.room.ForeignKey;
-import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
 
 @Entity
@@ -51,39 +47,75 @@ public class Video extends Game {
         this.edition = edition;
     }
 
-    public long getVideoId() { return this.videoId; }
+    public long getVideoId() { 
+        return this.videoId; 
+    }
 
-    public void setVideoId(long videoId) { this.videoId = videoId; }
+    public void setVideoId(long videoId) { 
+        this.videoId = videoId; 
+    }
 
-    public String getFormat() { return this.format; }
+    public String getFormat() { 
+        return this.format; 
+    }
 
-    public void setFormat(String format) { this.format = format; }
+    public void setFormat(String format) { 
+        this.format = format; 
+    }
 
-    public String getPlatform() { return this.platform; }
+    public String getPlatform() { 
+        return this.platform; 
+    }
 
-    public void setPlatform(String platform) { this.platform = platform; }
+    public void setPlatform(String platform) { 
+        this.platform = platform; 
+    }
 
-    public String getMultiplayerType() { return this.multiplayerType; }
+    public String getMultiplayerType() { 
+        return this.multiplayerType; 
+    }
 
-    public void setMultiplayerType(String multiplayerType) { this.multiplayerType = multiplayerType; }
+    public void setMultiplayerType(String multiplayerType) { 
+        this.multiplayerType = multiplayerType; 
+    }
 
-    public String getEsrbRating() { return this.esrbRating; }
+    public String getEsrbRating() { 
+        return this.esrbRating; 
+    }
 
-    public void setEsrbRating(String esrbRating) { this.esrbRating = esrbRating; }
+    public void setEsrbRating(String esrbRating) { 
+        this.esrbRating = esrbRating; 
+    }
 
-    public String getPublisher() { return this.publisher; }
+    public String getPublisher() { 
+        return this.publisher; 
+    }
 
-    public void setPublisher(String publisher) { this.publisher = publisher; }
+    public void setPublisher(String publisher) { 
+        this.publisher = publisher; 
+    }
 
-    public String getDeveloper() { return this.developer; }
+    public String getDeveloper() { 
+        return this.developer; 
+    }
 
-    public void setDeveloper(String developer) { this.developer = developer; }
+    public void setDeveloper(String developer) { 
+        this.developer = developer; 
+    }
 
-    public String getCondition() { return this.condition; }
+    public String getCondition() { 
+        return this.condition; 
+    }
 
-    public void setCondition(String condition) { this.condition = condition; }
+    public void setCondition(String condition) { 
+        this.condition = condition; 
+    }
 
-    public String getEdition() { return this.edition; }
+    public String getEdition() { 
+        return this.edition; 
+    }
 
-    public void setEdition(String edition) { this.edition = edition; }
+    public void setEdition(String edition) { 
+        this.edition = edition; 
+    }
 }

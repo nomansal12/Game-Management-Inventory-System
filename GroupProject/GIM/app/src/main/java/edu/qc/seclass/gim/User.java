@@ -6,29 +6,40 @@ public class User {
     @ColumnInfo(name = "username")
     private String username;
 
-    @ColumnInfo(name = "hashed_password")
+    @ColumnInfo(name = "hashedPassword")
     private String hashedPassword;
 
     @ColumnInfo(name = "salt")
     private String salt;
 
+
     public User(String username, String hashedPassword, String salt) {
+        this.salt = salt;
         this.username = username;
         this.hashedPassword = hashedPassword;
-        this.salt = salt;
     }
 
-    public String getUsername() { return this.username; }
+    public String getUsername() {
+        return this.username;
+    }
 
-    public void setUsername(String username) { this.username = username; }
+    public void setUsername(String username) {
+        this.username = username;
+    }
 
-    public String getHashedPassword() { return this.hashedPassword; }
+    public String getHashedPassword() {
+        return this.hashedPassword;
+    }
 
-    public String getSalt(String salt) { return this.salt; }
+    public void setHashedPassword(String hashedPassword) {
+        this.hashedPassword = hashedPassword;
+    }
 
-    public void setHashedPassword(String hashedPassword) { this.hashedPassword = hashedPassword; }
+    public String getSalt() {
+        return this.salt;
+    }
 
-    public void setSalt(String salt) { this.salt = salt; }
-
-    public String getSalt(){ return salt; }
+    public void setSalt(String salt) {
+        this.salt = salt;
+    }
 }

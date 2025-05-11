@@ -20,7 +20,7 @@ public abstract class Game {
     private String description;
 
     @ColumnInfo(name = "image")
-    private String image; // Could store the image URL or a path to a local resource
+    private String image;
 
     @ColumnInfo(name = "stock")
     private int stock;
@@ -55,52 +55,100 @@ public abstract class Game {
         this.averagePlayLength = averagePlayLength;
     }
 
-    public void setSku(String sku) { this.sku = sku; }
+    public void setSku(String sku) { 
+        this.sku = sku; 
+    }
 
-    public String getSku() { return this.sku; }
+    public String getSku() { 
+        return this.sku; 
+    }
 
-    public String getName() { return this.name; }
+    public String getName() { 
+        return this.name; 
+    }
 
-    public void setName(String name) { this.name = name; }
+    public void setName(String name) { 
+        this.name = name; 
+    }
 
-    public String getBrand() { return this.brand; }
+    public String getBrand() { 
+        return this.brand; 
+    }
 
-    public void setBrand(String brand) { this.brand = brand; }
+    public void setBrand(String brand) { 
+        this.brand = brand; 
+    }
 
-    public int getStock() { return this.stock; }
+    public int getStock() { 
+        return this.stock; 
+    }
 
-    public void setStock(int stock) { this.stock = stock; }
+    public void setStock(int stock) { 
+        this.stock = stock; 
+    }
 
-    public double getPrice() { return this.price; }
+    public double getPrice() { 
+        return this.price; 
+    }
 
-    public void setPrice(double price) { this.price = price; }
+    public void setPrice(double price) { 
+        this.price = price; 
+    }
 
-    public String getDescription() { return this.description; }
+    public String getDescription() { 
+        return this.description; 
+    }
 
-    public void setDescription(String description) { this.description = description; }
+    public void setDescription(String description) { 
+        this.description = description; 
+    }
 
-    public String getImage() { return this. image; }
+    public String getImage() { 
+        return this. image; 
+    }
 
-    public void setImage(String image) { this.image = image; }
+    public void setImage(String image) { 
+        this.image = image; 
+    }
 
-    public String getGenre() { return this.genre; }
+    public String getGenre() { 
+        return this.genre; 
+    }
 
-    public void setGenre(String genre) { this.genre = genre; }
+    public void setGenre(String genre) { 
+        this.genre = genre; 
+    }
 
-    public String getAgeRating() { return this.ageRating; }
+    public String getAgeRating() { 
+        return this.ageRating; 
+    }
 
-    public void setAgeRating(String ageRating) { this.ageRating = ageRating; }
+    public void setAgeRating(String ageRating) { 
+        this.ageRating = ageRating; 
+    }
 
-    public String getMultiplayer() { return this.multiplayer; }
+    public String getMultiplayer() { 
+        return this.multiplayer; 
+    }
 
-    public void setMultiplayer(String multiplayer) { this.multiplayer = multiplayer; }
+    public void setMultiplayer(String multiplayer) { 
+        this.multiplayer = multiplayer; 
+    }
 
-    public String getDifficulty() { return this.difficulty; }
+    public String getDifficulty() { 
+        return this.difficulty; 
+    }
 
-    public void setDifficulty(String difficulty) { this.difficulty = difficulty; }
+    public void setDifficulty(String difficulty) { 
+        this.difficulty = difficulty; 
+    }
 
-    public String getAveragePlayLength() { return this. averagePlayLength; }
+    public String getAveragePlayLength() { 
+        return this.averagePlayLength; 
+    }
 
-    public void setAveragePlayLength(String averagePlayLength) { this.averagePlayLength = averagePlayLength; }
+    public void setAveragePlayLength(String averagePlayLength) { 
+        this.averagePlayLength = averagePlayLength; 
+    }
 
 }

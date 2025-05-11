@@ -25,15 +25,27 @@ public class Card extends Game {
         this.size = size;
     }
 
-    public long getCardId() { return this.cardId; }
+    public long getCardId() { 
+        return this.cardId; 
+    }
 
-    public void setCardId(long cardId) { this.cardId = cardId; }
+    public void setCardId(long cardId) { 
+        this.cardId = cardId; 
+    }
 
-    public String getCardType() { return this.cardType; }
+    public String getCardType() { 
+        return this.cardType; 
+    }
 
-    public void setCardType(String card_type) { this.cardType = cardType; }
+    public void setCardType(String cardType) { 
+        this.cardType = cardType; 
+    }
 
-    public String getSize() { return this.size; }
+    public String getSize() { 
+        return this.size; 
+    }
 
-    public void setSize(String size) { this.size = size; }
+    public void setSize(String size) { 
+        this.size = size; 
+    }
 }

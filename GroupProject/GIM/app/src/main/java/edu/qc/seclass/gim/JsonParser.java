@@ -1,59 +1,35 @@
 package edu.qc.seclass.gim;
 
+import android.content.Context;
 import android.util.Log;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 public class JsonParser {
 
-
-    // Method to read the API key from the JSON file
-    public static String readApiKeyFromJson() throws IOException {
-        // 1. Get the InputStream to the JSON file.
-        InputStream inputStream = JsonParser.class.getClassLoader().getResourceAsStream("assets/credentials.json");
-        if (inputStream == null) {
-            throw new IOException("credentials.json file not found!");
+    public static String readJsonFromAssets(Context context, String fileName) {
+        String json = null;
+        try {
+            InputStream is = context.getAssets().open(fileName);
+            int size = is.available();
+            byte[] buffer = new byte[size];
+            is.read(buffer);
+            is.close();
+            json = new String(buffer, StandardCharsets.UTF_8);
+        } catch (IOException ex) {
+            ex.printStackTrace();
+            return null;
         }
-
-        // 2. Use BufferedReader to read the file content
-        StringBuilder jsonContent = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(inputStream))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                jsonContent.append(line);
-            }
-        }
-
-        Log.d("JSON_CONTENT", jsonContent.toString());
-
-        // 3. Extract the API key from the JSON string.
-        String apiKey = extractApiKey(jsonContent.toString());
-        inputStream.close();
-        return apiKey;
+        return json;
     }
 
-    private static String extractApiKey(String jsonString) throws IOException {
-        // A very basic JSON parser.  This will only work for simple JSON like {"apiKey":"YOUR_KEY"}.
-        // For more complex JSON, use a proper library like Jackson.
-        String keyName = "\"apiKey\":";
-        int startIndex = jsonString.indexOf(keyName);
-        if (startIndex == -1) {
-            throw new IOException("apiKey not found in JSON");
-        }
-        startIndex += keyName.length();
-        int endIndex = jsonString.indexOf("\"", startIndex);
-        if (endIndex == -1) {
-            throw new IOException("End of apiKey not found in JSON");
-        }
-        return jsonString.substring(startIndex, endIndex);
-    }
     public static ArrayList<Video> parseGameData(String jsonString, String filename) {
 
         ArrayList<Video> list = new ArrayList<>();

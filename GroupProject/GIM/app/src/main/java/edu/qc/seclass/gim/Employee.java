@@ -1,7 +1,5 @@
 package edu.qc.seclass.gim;
 
-import static androidx.room.ForeignKey.CASCADE;
-
 import androidx.room.ColumnInfo;
 import androidx.room.Entity;
 import androidx.room.PrimaryKey;
@@ -17,7 +15,11 @@ public class Employee extends User {
         super(username, hashedPassword, salt);
     }
 
-    public int getEmployeeId() { return this.employeeId; }
+    public int getEmployeeId() {
+        return this.employeeId;
+    }
 
-    public void setEmployeeId(int employeeId) { this.employeeId = employeeId; }
+    public void setEmployeeId(int employeeId) {
+        this.employeeId = employeeId;
+    }
 }

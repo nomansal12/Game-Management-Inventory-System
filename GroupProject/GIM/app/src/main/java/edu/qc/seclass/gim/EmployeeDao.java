@@ -7,7 +7,7 @@ import androidx.room.Query;
 import java.util.List;
 
 public interface EmployeeDao {
-    void insert(Customer customer);
+    void insert(Employee customer);
 
     @Insert
     void insertAll(List<Employee> employees);

@@ -27,19 +27,35 @@ public class Board extends Game {
         this.skillset = skillset;
     }
 
-    public long getBoardId() { return this.boardId; }
+    public long getBoardId() { 
+        return this.boardId; 
+    }
 
-    public void setBoardId(long boardId) { this.boardId = boardId; }
+    public void setBoardId(long boardId) { 
+        this.boardId = boardId; 
+    }
 
-    public String getMechanics() { return this.mechanics; }
+    public String getMechanics() { 
+        return this.mechanics; 
+    }
 
-    public void setMechanics(String mechanics) { this.mechanics = mechanics; }
+    public void setMechanics(String mechanics) { 
+        this.mechanics = mechanics; 
+    }
 
-    public String getSubdomain() { return this.subdomain; }
+    public String getSubdomain() { 
+        return this.subdomain; 
+    }
 
-    public void setSubdomain(String subdomain) { this.subdomain = subdomain; }
+    public void setSubdomain(String subdomain) { 
+        this.subdomain = subdomain; 
+    }
 
-    public String getSkillset() { return this.skillset; }
+    public String getSkillset() { 
+        return this.skillset; 
+    }
 
-    public void setSkillset(String skillset) { this.skillset = skillset; }
+    public void setSkillset(String skillset) { 
+        this.skillset = skillset; 
+    }
 }

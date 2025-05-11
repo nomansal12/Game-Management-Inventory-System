@@ -29,8 +29,6 @@ public class GameDetailActivity extends AppCompatActivity {
 
     private Button addToCartButton;  // Declare the Add to Cart button
 
-    private Button backButton;
-
     private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
 
 
@@ -50,7 +48,7 @@ public class GameDetailActivity extends AppCompatActivity {
         decrementButton = findViewById(R.id.decrementButton);
         incrementButton = findViewById(R.id.incrementButton);
         quantityEditText = findViewById(R.id.quantityEditText); // Find the EditText
-        backButton = findViewById(R.id.backButton); // Initialize Button
+        Button backButton = findViewById(R.id.backButton); // Initialize Button
 
         //set the input type to only accept numbers.
         quantityEditText.setInputType(InputType.TYPE_CLASS_NUMBER);

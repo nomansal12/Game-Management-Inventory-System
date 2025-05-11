@@ -1,13 +1,11 @@
 package edu.qc.seclass.gim;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
-import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 
 
@@ -15,61 +13,37 @@ public class CreateAccountPage extends AppCompatActivity {
 
     private EditText newUsernameEditText;
     private EditText newPasswordEditText;
-    private Button createAccountButton;
     private CustomerDao customerDao;
 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Get the DAO from the database instance
         customerDao = MainActivity.appDatabase.customerDao();
 
-        setContentView(R.layout.activity_create_account_page); //  Create activity_create_account_page.xml
-
-        // Initialize UI elements
-
-        newUsernameEditText = findViewById(R.id.newUsernameEditText); //  Add these to activity_create_account_page.xml
+        setContentView(R.layout.activity_create_account_page);
+        newUsernameEditText = findViewById(R.id.newUsernameEditText);
         newPasswordEditText = findViewById(R.id.newPasswordEditText);
-        createAccountButton = findViewById(R.id.createAccountButton);
+        Button createAccountButton = findViewById(R.id.createAccountButton);
 
         createAccountButton.setOnClickListener(view -> {
             String newUsername = newUsernameEditText.getText().toString().trim();
             String newPassword = newPasswordEditText.getText().toString().trim();
 
-            // Perform input validation
             if (newUsername.isEmpty() || newPassword.isEmpty()) {
                 Toast.makeText(CreateAccountPage.this, "Please enter both username and password", Toast.LENGTH_SHORT).show();
-            } else if (newPassword.length() < 6) { // Example password strength check
+            }
+            else if (newPassword.length() < 6) {
                 Toast.makeText(CreateAccountPage.this, "Password must be at least 6 characters", Toast.LENGTH_SHORT).show();
-            } else {
+            }
+            else {
+                String encodedSalt = PasswordSaltGenerator.generateSalt();
+                String hashedPassword = Base64.getEncoder().encodeToString(PasswordSaltGenerator.hashPasswordWithSalt(newPassword, encodedSalt));
 
-                try {
-                    // 1. Generate a random salt (as a Base64 encoded String)
-                    String encodedSalt = PasswordSaltGenerator.generateSalt();
-
-                    // 2. Hash the password with the salt
-                    byte[] hashedPasswordBytes = PasswordSaltGenerator.hashPasswordWithSalt(newPassword, encodedSalt);
-                    String encodedHashedPassword = Base64.getEncoder().encodeToString(hashedPasswordBytes);
-
-
-
-                    Customer newCustomer = new Customer(newUsername,  encodedHashedPassword, encodedSalt);
-
-                    MainActivity.executorService.execute(() -> {  // Use the executor from MainActivity
-                        customerDao.insert(newCustomer);
-                    });
-
-
-
-                } catch (NoSuchAlgorithmException e) {
-                  System.err.println("Error: SHA-256 algorithm not available.");
-                   e.printStackTrace();
-                }
-                //  Implement your account creation logic here (e.g., check if username exists, add to database)
-                // For now, just show a success message
-                    Toast.makeText(CreateAccountPage.this, "Account created successfully! Username: " + newUsername, Toast.LENGTH_SHORT).show();
-                    finish(); //  Close the activity and go back.
+                Customer newCustomer = new Customer(newUsername, hashedPassword, encodedSalt);
+                MainActivity.executorService.execute(() -> customerDao.insert(newCustomer));
+                Toast.makeText(CreateAccountPage.this, "Account created successfully! Username: " + newUsername, Toast.LENGTH_SHORT).show();
+                CreateAccountPage.this.finish(); //  Close the activity and go back.
             }
         });
     }
