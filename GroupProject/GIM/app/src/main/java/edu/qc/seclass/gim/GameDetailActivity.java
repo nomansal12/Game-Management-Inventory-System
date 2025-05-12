@@ -2,140 +2,99 @@ package edu.qc.seclass.gim;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.InputType;
 import android.util.Log;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class GameDetailActivity extends AppCompatActivity {
 
     private TextView gameNameTextView;
     private TextView gamePriceTextView;
     private TextView gameDescriptionTextView;
-
     private Button decrementButton;
     private Button incrementButton;
-    private EditText quantityEditText; // Changed to EditText
-    private int quantity = 1; // Start with 1, and enforce >= 1
+    private EditText quantityEditText;
+    private int quantity = 1;
+    private Button addToCartButton;
+    private long gameId;
+    private String gameType;
+    private Game game;
 
-    private Button addToCartButton;  // Declare the Add to Cart button
-
-    private static final ExecutorService databaseExecutor = Executors.newSingleThreadExecutor();
-
-
-    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game_detail);
 
+        gameId = getIntent().getLongExtra("gameId", 0L);
+        gameType = getIntent().getStringExtra("gameType");
+
         gameNameTextView = findViewById(R.id.gameNameTextView);
         gamePriceTextView = findViewById(R.id.gamePriceTextView);
         gameDescriptionTextView = findViewById(R.id.gameDescriptionTextView);
-        addToCartButton = findViewById(R.id.addToCartButton);  // Initialize the button
-
-
-        // Initialize the buttons and the EditText
+        addToCartButton = findViewById(R.id.addToCartButton);
         decrementButton = findViewById(R.id.decrementButton);
         incrementButton = findViewById(R.id.incrementButton);
-        quantityEditText = findViewById(R.id.quantityEditText); // Find the EditText
-        Button backButton = findViewById(R.id.backButton); // Initialize Button
+        quantityEditText = findViewById(R.id.quantityEditText);
+        Button backButton = findViewById(R.id.backButton);
 
-        //set the input type to only accept numbers.
         quantityEditText.setInputType(InputType.TYPE_CLASS_NUMBER);
-
-
-        // Set the initial quantity in the EditText
         quantityEditText.setText(String.valueOf(quantity));
 
-        // Set click listener for the increment button
-        incrementButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                quantity++;
+        incrementButton.setOnClickListener(v -> {
+            quantity++;
+            quantityEditText.setText(String.valueOf(quantity));
+        });
+
+        decrementButton.setOnClickListener(v -> {
+            if (quantity > 1) { // Only decrement if quantity is greater than 1
+                quantity--;
                 quantityEditText.setText(String.valueOf(quantity));
             }
         });
 
-        // Set click listener for the decrement button
-        decrementButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                if (quantity > 1) { // Only decrement if quantity is greater than 1
-                    quantity--;
-                    quantityEditText.setText(String.valueOf(quantity));
-                }
-                // Optionally, you could display a message to the user that the quantity cannot be less than 1.
-            }
-        });
-
-        backButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(GameDetailActivity.this, SearchResultActivity.class);
-                startActivity(intent);
-
-            }
+        backButton.setOnClickListener(v -> {
+            Intent intent = new Intent(GameDetailActivity.this, SearchResultActivity.class);
+            startActivity(intent);
 
         });
 
-        // Get the game ID from the Intent. Ensure the key matches what you used in the sending activity.
-        long gameId = getIntent().getLongExtra("video", -1);
+        MainActivity.executorService.execute(() -> {
 
-        Log.d("GameDetailActivity", "Game ID received: " + gameId);
+            if(gameType.equals("video")) {
+                game = MainActivity.appDatabase.videoDao().getVideoGameById(gameId);
+            }
 
-        if (gameId != -1) {
-            // Fetch the game details from the database using the ID
-            databaseExecutor.execute(() -> {
-                // Use the gameId received from the Intent
-               // Game game = MainActivity.getGameDatabase().gameDao().getGameById(gameId);
+            if(gameType.equals("card")) {
+                game = MainActivity.appDatabase.cardDao().getCardGameById(gameId);
+            }
 
-                // Fetch the game details from the database using the ID
-                Video game = MainActivity.appDatabase.videoDao().getVideoGameById(gameId);
+            if(gameType.equals("board")) {
+                game = MainActivity.appDatabase.boardDao().getBoardGameById(gameId);
+            }
 
-                // Update the UI on the main thread
-                runOnUiThread(() -> {
-                    if (game != null) {
-                        // Assuming your Game entity has a getName() method
-                        gameNameTextView.setText(game.getName());
-                        // Assuming your Game entity has a getPrice() method
-                        gamePriceTextView.setText(String.valueOf(game.getPrice()));
-                        // Assuming your Game entity has a getDescription() method
-                        gameDescriptionTextView.setText(game.getDescription());
-                        Log.d("GameDetailActivity", "Game details displayed: " + game.getName());
+            runOnUiThread(() -> {
+                gameNameTextView.setText(game.getName());
+                // Assuming your Game entity has a getPrice() method
+                gamePriceTextView.setText(String.valueOf(game.getPrice()));
+                // Assuming your Game entity has a getDescription() method
+                gameDescriptionTextView.setText(game.getDescription());
+                Log.d("GameDetailActivity", "Game details displayed: " + game.getName());
 
-                        addToCartButton.setOnClickListener(new View.OnClickListener() {
-                            @Override
-                            public void onClick(View v) {
-                                addToCart(gameId); // Call addToCart with the gameId
-                            }
-                        });
-
-
-                    } else {
-                        gameNameTextView.setText("Game Not Found");
-                        addToCartButton.setVisibility(View.GONE); // Hide the button if no game
-
-                        gamePriceTextView.setText("");
-                        gameDescriptionTextView.setText("");
-                        Log.e("GameDetailActivity", "Game with ID " + gameId + " not found in the database.");
-                    }
+                addToCartButton.setOnClickListener(v -> {
+                    addToCart(gameId); // Call addToCart with the gameId
                 });
             });
-        }
+        });
     }
 
     private void addToCart(long gameId) {
-        databaseExecutor.execute(() -> {
+        MainActivity.executorService.execute(() -> {
 
 
             CartItem cartItem = new CartItem(gameId, quantity, 0);
