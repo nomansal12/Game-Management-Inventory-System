@@ -19,7 +19,7 @@ public class PasswordSaltGenerator {
     public static byte[] hashPasswordWithSalt(String password, String salt) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] saltBytes = Base64.getDecoder().decode(salt); // Decode the Base64 string back to byte[]
+            byte[] saltBytes = Base64.getDecoder().decode(salt);
             md.update(saltBytes);
             return md.digest(password.getBytes(StandardCharsets.UTF_8));
         }
@@ -31,11 +31,12 @@ public class PasswordSaltGenerator {
     public static boolean verifyPassword(String enteredPassword, String storedHash, String salt) {
         try {
             byte[] hashedEnteredPasswordBytes = hashPasswordWithSalt(enteredPassword, salt);
-            byte[] storedHashBytes = Base64.getDecoder().decode(storedHash); // Decode the stored hash
+            byte[] storedHashBytes = Base64.getDecoder().decode(storedHash);
             return Arrays.equals(hashedEnteredPasswordBytes, storedHashBytes);
-        } catch (IllegalArgumentException e) {
+        }
+        catch (IllegalArgumentException e) {
             e.printStackTrace();
-            return false; // Handle potential Base64 decoding errors
+            return false;
         }
     }
 

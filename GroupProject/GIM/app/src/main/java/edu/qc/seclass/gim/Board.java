@@ -20,7 +20,8 @@ public class Board extends Game {
     @ColumnInfo(name = "skillset")
     private String skillset;
 
-    public Board(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating, String multiplayer, String difficulty, String averagePlayLength, String mechanics, String subdomain, String skillset) {
+    public Board(String sku, String name, String brand, double price, String description, String image, int stock, String genre, String ageRating,
+                 String multiplayer, String difficulty, String averagePlayLength, String mechanics, String subdomain, String skillset) {
         super(sku, name, brand, price, description, image, stock, genre, ageRating, multiplayer, difficulty, averagePlayLength);
         this.mechanics = mechanics;
         this.subdomain = subdomain;

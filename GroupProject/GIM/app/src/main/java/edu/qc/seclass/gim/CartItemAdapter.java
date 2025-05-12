@@ -60,7 +60,7 @@ public class CartItemAdapter extends RecyclerView.Adapter<CartItemAdapter.CartIt
 
             if (game != null) {
                 //get video from game id
-                Video video = appDatabase.videoDao().getGameById(game.getGameId());
+                Video video = appDatabase.videoDao().getVideoGameById(game.getGameId());
                 if(video != null){
                     gameName = video.getName();
                     itemPrice = video.getPrice(); // Get the price from the Video object

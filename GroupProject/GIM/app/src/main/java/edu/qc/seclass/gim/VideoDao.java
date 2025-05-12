@@ -27,7 +27,7 @@ public interface VideoDao {
     List<Video> getAllVideoGames();
 
     @Query("SELECT * FROM Video WHERE video_id = :id")
-    Video getGameById(long id);
+    Video getVideoGameById(long id);
 
     @Query("SELECT * FROM Video WHERE name LIKE '%' || :name || '%'")
     List<Video> getVideoGamesContainingName(String name);
@@ -59,7 +59,6 @@ public interface VideoDao {
     @Query("SELECT COUNT(*) FROM Video")
     int getVideoGameCount();
 
-    // If needed to add more
      @Query("SELECT * FROM Video WHERE genre = :genre AND age_rating = :ageRating")
      List<Video> findVideoGamesByGenreAndAgeRating(String genre, String ageRating);
 }

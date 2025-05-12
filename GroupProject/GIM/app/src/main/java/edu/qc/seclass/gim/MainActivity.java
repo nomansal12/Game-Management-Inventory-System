@@ -22,26 +22,14 @@ public class MainActivity extends AppCompatActivity {
     public static AppDatabase appDatabase;
     public static ExecutorService executorService = Executors.newFixedThreadPool(4);
     private EditText editTextTextPassword;
-    private VideoDao videoDao;
     private EditText editNameText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         appDatabase = AppDatabase.getDatabase(this);
-        videoDao = appDatabase.videoDao();
-
-        String file = JsonParser.readJsonFromAssets(this, "ps5_games.json");
-        ArrayList<Video> games = JsonParser.parseGameData(file, "ps5_games");
-        processGameDataFromAsset(games);
-
-        file = JsonParser.readJsonFromAssets(this, "xbox_series_games.json");
-        games = JsonParser.parseGameData(file, "xbox_series_games");
-        processGameDataFromAsset(games);
-
-        file = JsonParser.readJsonFromAssets(this, "switch_games.json");
-        games = JsonParser.parseGameData(file, "switch_games");
-        processGameDataFromAsset(games);
+        Preloader preloader = new Preloader(this, appDatabase.videoDao(), appDatabase.cardDao(), appDatabase.boardDao());
+        preloader.preloadDatabase();
 
         setContentView(R.layout.activity_main);
         editNameText = findViewById(R.id.editTextText);
@@ -59,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
             }
 
             MainActivity.executorService.execute(() -> {
-               User user = MainActivity.appDatabase.customerDao().getCustomerByUsername(username);
+                User user = appDatabase.customerDao().getCustomerByUsername(username);
 
                 if (user != null) {
                     boolean passwordValid = PasswordSaltGenerator.verifyPassword(password, user.getHashedPassword(), user.getSalt());
@@ -71,12 +59,10 @@ public class MainActivity extends AppCompatActivity {
                             startActivity(intent);
 
                         });
-                    }
-                    else {
+                    } else {
                         runOnUiThread(() -> Toast.makeText(MainActivity.this, "Login failed: Incorrect password", Toast.LENGTH_SHORT).show());
                     }
-                }
-                else {
+                } else {
                     runOnUiThread(() -> Toast.makeText(MainActivity.this, "Login failed: User not found", Toast.LENGTH_SHORT).show());
                 }
             });
@@ -87,44 +73,4 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
         });
     }
-
-    public void processGameDataFromAsset(ArrayList<Video> games) {
-        MainActivity.executorService.execute(() -> {
-            List<Video> gamesToInsert = new ArrayList<>();
-            for (Video newGame : games) {
-                Video existingGame = videoDao.getVideoGameBySku(newGame.getSku());
-
-                if (existingGame == null) {
-                    gamesToInsert.add(newGame);
-                }
-                else {
-                    Log.d("MainActivity", "Duplicate game found (SKU: " + newGame.getSku() + "): " + newGame.getName());
-                }
-            }
-
-            if (!gamesToInsert.isEmpty()) {
-                videoDao.insertAll(gamesToInsert);
-                runOnUiThread(() -> Toast.makeText(this, gamesToInsert.size() + " new games added successfully", Toast.LENGTH_SHORT).show());
-            }
-            else {
-                runOnUiThread(() -> Toast.makeText(this, "No new games to add (all were duplicates)", Toast.LENGTH_SHORT).show());
-            }
-        });
-    }
-
-    public String readJsonFromAssets(Context context, String fileName) {
-        String json;
-        try {
-            InputStream is = context.getAssets().open(fileName);
-            int size = is.available();
-            byte[] buffer = new byte[size];
-            is.read(buffer);
-            is.close();
-            json = new String(buffer, StandardCharsets.UTF_8);
-        }
-        catch (IOException ex) {
-            ex.printStackTrace();
-            return null;
-        }
-        return json;
-    }}
+}

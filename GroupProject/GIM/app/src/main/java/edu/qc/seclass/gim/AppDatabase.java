@@ -15,6 +15,8 @@ import androidx.room.RoomDatabase;
 }, version = 1)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract VideoDao videoDao();
+    public abstract CardDao cardDao();
+    public abstract BoardDao boardDao();
     public abstract CustomerDao customerDao();
     public abstract CartItemDao cartItemDao();
     private static volatile AppDatabase INSTANCE;

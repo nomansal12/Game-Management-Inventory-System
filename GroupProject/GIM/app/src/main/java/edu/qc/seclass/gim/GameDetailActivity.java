@@ -100,7 +100,7 @@ public class GameDetailActivity extends AppCompatActivity {
                // Game game = MainActivity.getGameDatabase().gameDao().getGameById(gameId);
 
                 // Fetch the game details from the database using the ID
-                Video game = MainActivity.appDatabase.videoDao().getGameById(gameId);
+                Video game = MainActivity.appDatabase.videoDao().getVideoGameById(gameId);
 
                 // Update the UI on the main thread
                 runOnUiThread(() -> {
@@ -138,7 +138,7 @@ public class GameDetailActivity extends AppCompatActivity {
         databaseExecutor.execute(() -> {
 
 
-            CartItem cartItem = new CartItem(gameId, quantity);
+            CartItem cartItem = new CartItem(gameId, quantity, 0);
 
             // if this is the first unique video game , add it to the cart
             if (MainActivity.appDatabase.cartItemDao().getCartItemByGameId(gameId) == null)
