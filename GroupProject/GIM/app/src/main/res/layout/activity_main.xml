@@ -110,39 +110,28 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/view4" />
 
-    <Button
-
-        android:id="@+id/createAccountButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Create an Account"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.436"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.855" />
-
-    <View
-        android:id="@+id/loginButton"
+    <TextView
+        android:id="@+id/textView"
         android:layout_width="228dp"
         android:layout_height="47dp"
         android:layout_marginStart="91dp"
-        android:layout_marginTop="32dp" android:layout_marginEnd="96dp"
+        android:layout_marginTop="472dp"
+        android:layout_marginEnd="96dp"
+        android:layout_marginBottom="52dp"
         android:background="@drawable/rectangle_bg_3"
-        android:elevation="20dp"
-        app:layout_constraintEnd_toEndOf="@+id/view4"
-        app:layout_constraintStart_toStartOf="@+id/view4"
-        app:layout_constraintTop_toBottomOf="@+id/createAccountButton" />
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="228dp" android:layout_height="47dp" android:background="@drawable/rectangle_bg_3" android:elevation="30dp"
+        android:clickable="true"
+        android:elevation="30dp"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackground"
         android:gravity="center"
         android:text="Login"
         android:textColor="#FFFFFF"
         android:textSize="20sp"
-        app:layout_constraintEnd_toEndOf="@+id/view4" app:layout_constraintStart_toStartOf="@+id/view4" app:layout_constraintTop_toBottomOf="@+id/createAccountButton" android:layout_marginTop="32dp" android:layout_marginStart="91dp" android:layout_marginEnd="96dp" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" />
+        app:layout_constraintBottom_toBottomOf="@+id/view4"
+        app:layout_constraintEnd_toEndOf="@+id/view4"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="@+id/view4"
+        app:layout_constraintTop_toTopOf="@+id/view4" />
 
     <EditText
         android:id="@+id/editTextText"
@@ -175,11 +164,12 @@
         android:layout_marginStart="66dp"
         android:layout_marginTop="17dp"
         android:layout_marginEnd="64dp"
-        android:layout_marginBottom="76dp"
+        android:layout_marginBottom="132dp"
         android:text="Don’t have an account? Sign up"
         android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="@+id/view4"
         app:layout_constraintEnd_toEndOf="@+id/view4"
+        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="@+id/view4"
         app:layout_constraintTop_toBottomOf="@+id/view3"
         app:layout_constraintVertical_bias="0.0" />

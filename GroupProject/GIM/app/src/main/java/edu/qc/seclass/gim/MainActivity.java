@@ -47,7 +47,7 @@ public class MainActivity extends AppCompatActivity {
         editNameText = findViewById(R.id.editTextText);
         editTextTextPassword = findViewById(R.id.passwordText);
         View loginButton = findViewById(R.id.textView);
-        View createAccountButton = findViewById(R.id.createAccountButton);
+        View createAccountButton = findViewById(R.id.textView6);
 
         loginButton.setOnClickListener(v -> {
             String username = editNameText.getText().toString().trim();
