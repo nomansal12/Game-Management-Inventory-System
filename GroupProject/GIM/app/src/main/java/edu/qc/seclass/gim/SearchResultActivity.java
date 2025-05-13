@@ -13,12 +13,13 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SearchResultActivity extends AppCompatActivity {
 
     private RecyclerView searchResultsRecyclerView;
-    private VideoAdapter videoAdapter;
+    private GameAdapter gameAdapter;
     private EditText searchEditText;
     private TextView noResultsTextView;
 
@@ -48,19 +49,19 @@ public class SearchResultActivity extends AppCompatActivity {
                 return;
             }
 
-            if (videoAdapter != null) {
-                videoAdapter.setVideoList(List.of());
-            }
             noResultsTextView.setVisibility(View.GONE);
             searchResultsRecyclerView.setVisibility(View.VISIBLE);
 
             MainActivity.executorService.execute(() -> {
-                List<Video> searchResults = MainActivity.appDatabase.videoDao().getVideoGamesContainingName(searchText);
+                List<Game> gameSearchResults = new ArrayList<Game>();
+                gameSearchResults.addAll(MainActivity.appDatabase.videoDao().getVideoGamesContainingName(searchText));
+                gameSearchResults.addAll(MainActivity.appDatabase.boardDao().getBoardGamesContainingName(searchText));
+                gameSearchResults.addAll(MainActivity.appDatabase.cardDao().getCardGamesContainingName(searchText));
 
                 runOnUiThread(() -> {
-                    if (searchResults != null && !searchResults.isEmpty()) {
-                        videoAdapter = new VideoAdapter(searchResults);
-                        searchResultsRecyclerView.setAdapter(videoAdapter);
+                    if (gameSearchResults != null && !gameSearchResults.isEmpty()) {
+                        gameAdapter = new GameAdapter(gameSearchResults);
+                        searchResultsRecyclerView.setAdapter(gameAdapter);
                     }
                     else {
                         searchResultsRecyclerView.setVisibility(View.GONE);
